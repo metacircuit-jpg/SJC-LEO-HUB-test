@@ -2,7 +2,7 @@
 <html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>SJC Leo Hub — Leo Club of St. Joseph's College</title>
 
@@ -171,7 +171,7 @@
 <body class="min-h-screen antialiased">
 
   <div class="min-h-screen flex flex-col">
-    <!-- Top Header + Spacious Horizontal Tabs Bar -->
+    <!-- Sticky Top Header + Spacious Horizontal Tabs Bar -->
     <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent); border-color: var(--border-line);">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 pb-2.5 flex items-center justify-between gap-3">
         <div class="min-w-0">
@@ -219,7 +219,7 @@
       </div>
     </header>
 
-      <!-- Main Page Content -->
+    <!-- Main Page Content -->
     <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-16"></main>
   </div>
 
@@ -255,7 +255,7 @@
 
   <script>
     // =========================================================================
-    // LIVE CONFIGURATION — Security: secretaryKey is NOT stored here!
+    // 1. CONFIGURATION & THEME — Security: secretaryKey is NOT stored here!
     // =========================================================================
     const LIVE_CONFIG = {
       apiUrl: 'https://script.google.com/macros/s/AKfycbxe6Pg0EEddzWWYdhzIUgxS6_uW6VZOqMd7V5NwUmTFNEhHkeGPIdkuL9syc4rw-oARbA/exec',
@@ -266,7 +266,6 @@
     const THEME_KEY = 'sjc_leo_theme_v4';
     const MEMBERS_KEY = 'sjc_leo_members_v4';
 
-    // Default to crisp Light Mode; honors saved choice
     function applyTheme(mode) {
       const m = mode === 'dark' ? 'dark' : 'light';
       document.documentElement.classList.remove('light', 'dark');
@@ -275,6 +274,9 @@
     }
     applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; } })());
 
+    // =========================================================================
+    // 2. BACKEND API & AUTH
+    // =========================================================================
     function parseAuthParams() {
       const q = new URLSearchParams(window.location.search);
       const hRaw = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
@@ -320,7 +322,6 @@
       return `${base}?role=secretary&key=${encodeURIComponent(liveAuth.key)}`;
     }
 
-    // Reliable double-fallback Google Drive image loader
     function extractDriveId(url, fallbackId) {
       const raw = String(url || '');
       const m1 = raw.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
@@ -346,7 +347,7 @@
     }
 
     // =========================================================================
-    // Constants & Default Data
+    // 3. DATA & STATE
     // =========================================================================
     const AVENUES = [
       'Environment',
@@ -431,7 +432,7 @@
     };
 
     // =========================================================================
-    // Helpers
+    // 4. HELPERS
     // =========================================================================
     function esc(v) {
       return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -600,7 +601,7 @@
     }
 
     // =========================================================================
-    // Navigation & Shell Render
+    // 5. NAVIGATION & SHELL RENDER
     // =========================================================================
     function renderNav() {
       const pendingCount = state.projects.filter(isPendingProject).length;
@@ -686,7 +687,7 @@
     }
 
     // =========================================================================
-    // View: Overview (Photo-First with Project Names Overlaid!)
+    // 6. TAB VIEWS
     // =========================================================================
     function renderOverview() {
       const totalProjects = state.projects.filter(p => p.status !== 'Canceled').length;
@@ -696,7 +697,6 @@
       const totalSpent = state.projects.reduce((s, p) => s + getEffectiveSpent(p), 0);
       const cutoff = getCutoffCountdown();
 
-      // Spotlight: prefer first project with a photo, otherwise first project
       const spotlight = state.projects.find(p => Array.isArray(p.photos) && p.photos.length > 0) || state.projects[0] || null;
       const bdayToday = members.filter(m => getBirthdayInfo(m.birthday).isToday);
 
@@ -768,7 +768,6 @@
         <div class="space-y-7">
           ${bdayBanner}
 
-          <!-- Clean KPI Strip -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             <div class="lux-card rounded-2xl p-4 sm:p-5">
               <div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Active Projects</div>
@@ -788,13 +787,9 @@
             </div>
           </div>
 
-          <!-- Hero Photo Card with Overlaid Project Name -->
           ${spotlightHtml}
-
-          <!-- All Projects Photo Gallery -->
           ${galleryHtml}
 
-          <!-- Quiet Footer Glance -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="lux-card rounded-2xl p-5 flex items-center justify-between gap-4">
               <div>
@@ -821,9 +816,6 @@
         </div>`;
     }
 
-    // =========================================================================
-    // View: Projects
-    // =========================================================================
     function renderProjects() {
       const q = ui.projectSearch.trim().toLowerCase();
       let list = state.projects.filter(p => {
@@ -841,7 +833,7 @@
               <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"></i>
               <input id="project-search-input" type="search" value="${esc(ui.projectSearch)}" placeholder="Search projects or chairpersons…" class="lux-input w-full pl-10 pr-3 py-2.5 rounded-xl text-xs" />
             </div>
-            <div class="flex gap-2.5">
+            <div class="flex flex-wrap gap-2.5">
               <select id="project-status-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium">
                 <option value="All">All Statuses</option>
                 ${STATUS_LIST.map(s => `<option value="${esc(s)}" ${ui.projectStatusFilter === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
@@ -900,9 +892,6 @@
         </div>`;
     }
 
-    // =========================================================================
-    // View: Pending & MyLEO Queue
-    // =========================================================================
     function renderReporting() {
       const pending = state.projects.filter(isPendingProject);
       const list = ui.reportingFilter === 'All' ? pending : pending.filter(p => p.status === ui.reportingFilter);
@@ -946,9 +935,6 @@
         </div>`;
     }
 
-    // =========================================================================
-    // View: Meetings
-    // =========================================================================
     function renderMeetings() {
       const sorted = [...state.meetings].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       const avgLeos = sorted.length ? Math.round(sorted.reduce((s, m) => s + num(m.leosAttended), 0) / sorted.length) : 0;
@@ -979,9 +965,6 @@
         </div>`;
     }
 
-    // =========================================================================
-    // View: Members Birthdays
-    // =========================================================================
     function renderBirthdays() {
       const enriched = members
         .map(m => ({ ...m, binfo: getBirthdayInfo(m.birthday) }))
@@ -1076,9 +1059,6 @@
         </div>`;
     }
 
-    // =========================================================================
-    // View: Member Details
-    // =========================================================================
     function renderMembers() {
       const q = ui.memberSearch.trim().toLowerCase();
       const filtered = members.filter(m => {
@@ -1139,14 +1119,10 @@
         </div>`;
     }
 
-    // =========================================================================
-    // View: Settings & Backup (NO preview role-switch buttons!)
-    // =========================================================================
     function renderSettings() {
       const isDark = document.documentElement.classList.contains('dark');
       return `
         <div class="max-w-2xl space-y-5">
-          <!-- Appearance -->
           <div class="lux-card rounded-2xl p-6 flex items-center justify-between gap-4">
             <div>
               <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">Appearance</h2>
@@ -1158,7 +1134,6 @@
             </div>
           </div>
 
-          <!-- Secretary Unlock / Share -->
           ${isAdmin() ? `
             <div class="lux-card rounded-2xl p-6 space-y-3">
               <div class="flex items-center gap-2 font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-500"></i>Secretary Mode Active</div>
@@ -1174,7 +1149,6 @@
               </form>
             </div>`}
 
-          <!-- Club Settings (Admin only edit) -->
           ${isAdmin() ? `
             <form id="club-settings-form" class="lux-card rounded-2xl p-6 space-y-4">
               <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">Club Details</h2>
@@ -1187,7 +1161,6 @@
               <button type="submit" class="press px-5 py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Save Club Details</button>
             </form>` : ''}
 
-          <!-- Backup -->
           <div class="lux-card rounded-2xl p-6 space-y-3">
             <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">Backup & Restore</h2>
             <p class="text-xs" style="color: var(--text-secondary);">Download a complete JSON copy of projects, meetings, and member records anytime.</p>
@@ -1200,7 +1173,7 @@
     }
 
     // =========================================================================
-    // Drawer: Project Details / Edit / Photos / MyLEO Blocks
+    // 7. DRAWERS & MODALS
     // =========================================================================
     function renderDrawer() {
       if (ui.drawerType === 'member') return renderMemberDrawer();
@@ -1418,9 +1391,6 @@
       }));
     }
 
-    // =========================================================================
-    // Modals: New Project, Log Meeting, Add/Edit Member
-    // =========================================================================
     function openNewProjectModal() {
       openModal(`
         <div class="flex items-center justify-between mb-4"><h2 class="font-sans tracking-tight text-xl font-bold">New Project</h2><button type="button" id="modal-close" class="p-1.5 rounded-lg lux-subtle"><i data-lucide="x" class="w-4 h-4"></i></button></div>
@@ -1524,7 +1494,7 @@
     }
 
     // =========================================================================
-    // Event Binding
+    // 8. EVENT BINDING & SYNC
     // =========================================================================
     function bindPageEvents() {
       document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => {
@@ -1575,7 +1545,6 @@
         render(); showToast('Meeting removed', 'amber');
       }));
 
-      // Filters
       document.getElementById('project-search-input')?.addEventListener('input', e => { ui.projectSearch = e.target.value; render(); const el = document.getElementById('project-search-input'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
       document.getElementById('project-status-filter')?.addEventListener('change', e => { ui.projectStatusFilter = e.target.value; render(); });
       document.getElementById('project-avenue-filter')?.addEventListener('change', e => { ui.projectAvenueFilter = e.target.value; render(); });
@@ -1583,7 +1552,6 @@
       document.getElementById('member-status-filter')?.addEventListener('change', e => { ui.memberStatusFilter = e.target.value; render(); });
       document.getElementById('member-fee-filter')?.addEventListener('change', e => { ui.memberFeeFilter = e.target.value; render(); });
 
-      // Birthdays
       document.querySelectorAll('[data-bday-view]').forEach(btn => btn.addEventListener('click', () => { ui.bdayView = btn.dataset.bdayView; render(); }));
       document.getElementById('bday-prev-month')?.addEventListener('click', () => { ui.bdayCalMonth--; if (ui.bdayCalMonth < 0) { ui.bdayCalMonth = 11; ui.bdayCalYear--; } ui.bdaySelectedDay = null; render(); });
       document.getElementById('bday-next-month')?.addEventListener('click', () => { ui.bdayCalMonth++; if (ui.bdayCalMonth > 11) { ui.bdayCalMonth = 0; ui.bdayCalYear++; } ui.bdaySelectedDay = null; render(); });
@@ -1593,12 +1561,10 @@
         if (m) copyText(`Happy Birthday ${m.fullName}! Wishing you a blessed and joyful year ahead from the Leo Club of St. Joseph's College!`, 'Birthday wish copied!');
       }));
 
-      // Create buttons
       document.getElementById('new-meeting-btn')?.addEventListener('click', openNewMeetingModal);
       document.getElementById('add-bday-btn')?.addEventListener('click', () => openMemberModal(null));
       document.getElementById('add-member-btn')?.addEventListener('click', () => openMemberModal(null));
 
-      // Settings
       document.getElementById('copy-viewer-link-btn')?.addEventListener('click', () => copyText(buildLiveShareUrl('viewer'), 'Read-only link copied!'));
       document.getElementById('btn-export-json')?.addEventListener('click', exportJSON);
       document.getElementById('btn-import-json')?.addEventListener('click', () => document.getElementById('import-json-input').click());
@@ -1634,7 +1600,6 @@
       });
     }
 
-    // Global static listeners
     document.getElementById('header-new-project-btn')?.addEventListener('click', openNewProjectModal);
     document.getElementById('drawer-backdrop').addEventListener('click', e => { if (e.target.id === 'drawer-backdrop') closeDrawer(); });
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
@@ -1654,7 +1619,6 @@
       r.readAsText(f); e.target.value = '';
     });
 
-    // Live Google Sheets Sync
     function syncLive() {
       const badge = document.getElementById('mode-badge-title');
       const dot = document.getElementById('sidebar-status-dot');
