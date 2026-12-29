@@ -171,7 +171,7 @@
 <body class="min-h-screen antialiased">
 
   <div class="min-h-screen flex flex-col">
-    <!-- Sticky Top Header + Spacious Horizontal Tabs Bar -->
+    <!-- Top Header + Spacious Horizontal Tabs Bar -->
     <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent); border-color: var(--border-line);">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 pb-2.5 flex items-center justify-between gap-3">
         <div class="min-w-0">
@@ -255,7 +255,7 @@
 
   <script>
     // =========================================================================
-    // 1. CONFIGURATION & THEME — Security: secretaryKey is NOT stored here!
+    // LIVE CONFIGURATION — Security: secretaryKey is NOT stored here!
     // =========================================================================
     const LIVE_CONFIG = {
       apiUrl: 'https://script.google.com/macros/s/AKfycbxe6Pg0EEddzWWYdhzIUgxS6_uW6VZOqMd7V5NwUmTFNEhHkeGPIdkuL9syc4rw-oARbA/exec',
@@ -274,9 +274,6 @@
     }
     applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; } })());
 
-    // =========================================================================
-    // 2. BACKEND API & AUTH
-    // =========================================================================
     function parseAuthParams() {
       const q = new URLSearchParams(window.location.search);
       const hRaw = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
@@ -347,7 +344,7 @@
     }
 
     // =========================================================================
-    // 3. DATA & STATE
+    // Constants & Default Data
     // =========================================================================
     const AVENUES = [
       'Environment',
@@ -360,6 +357,29 @@
       'Leadership & Fellowship',
       'PR & Marketing',
     ];
+    const AVENUE_META = {
+      'Environment': { icon: 'leaf', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30', glass: 'bg-emerald-500/25 text-emerald-100 border-emerald-300/35' },
+      'Education & Youth': { icon: 'graduation-cap', badge: 'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30', glass: 'bg-sky-500/25 text-sky-100 border-sky-300/35' },
+      'Health & Sight': { icon: 'heart-pulse', badge: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30', glass: 'bg-rose-500/25 text-rose-100 border-rose-300/35' },
+      'Hunger Relief': { icon: 'utensils', badge: 'bg-orange-50 text-orange-700 border-orange-200/80 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/30', glass: 'bg-orange-500/25 text-orange-100 border-orange-300/35' },
+      'Community Service': { icon: 'hand-heart', badge: 'bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-500/15 dark:text-teal-300 dark:border-teal-500/30', glass: 'bg-teal-500/25 text-teal-100 border-teal-300/35' },
+      'Fundraising': { icon: 'coins', badge: 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30', glass: 'bg-amber-500/25 text-amber-100 border-amber-300/35' },
+      'Club Administration': { icon: 'briefcase', badge: 'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-500/20 dark:text-slate-200 dark:border-slate-400/30', glass: 'bg-white/20 text-white border-white/25' },
+      'Leadership & Fellowship': { icon: 'award', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30', glass: 'bg-indigo-500/25 text-indigo-100 border-indigo-300/35' },
+      'PR & Marketing': { icon: 'megaphone', badge: 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30', glass: 'bg-violet-500/25 text-violet-100 border-violet-300/35' },
+    };
+
+    function avenueBadge(avenue, variant = 'solid', extraCls = '') {
+      const name = avenue || 'Community Service';
+      const meta = AVENUE_META[name] || {
+        icon: 'sparkles',
+        badge: 'bg-sapphire-50 text-sapphire-700 border-sapphire-200/80 dark:bg-sapphire-500/15 dark:text-sapphire-300 dark:border-sapphire-500/30',
+        glass: 'bg-white/20 text-white border-white/25',
+      };
+      const tone = variant === 'glass' ? `${meta.glass} backdrop-blur-sm` : meta.badge;
+      return `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border leading-none whitespace-nowrap ${tone} ${extraCls}"><i data-lucide="${meta.icon}" class="w-3.5 h-3.5 shrink-0"></i><span>${esc(name)}</span></span>`;
+    }
+
     const STATUS_LIST = ['Planned', 'In Progress', 'Needs Details', 'Ready to Submit', 'Reported on MyLEO', 'Canceled'];
     const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -418,6 +438,9 @@
       projectStatusFilter: 'All',
       projectAvenueFilter: 'All',
       reportingFilter: 'All',
+      calMonth: nowInit.getMonth(),
+      calYear: nowInit.getFullYear(),
+      calSelectedDay: null,
       bdayView: 'list',
       bdayCalMonth: nowInit.getMonth(),
       bdayCalYear: nowInit.getFullYear(),
@@ -432,7 +455,7 @@
     };
 
     // =========================================================================
-    // 4. HELPERS
+    // Helpers
     // =========================================================================
     function esc(v) {
       return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -601,13 +624,14 @@
     }
 
     // =========================================================================
-    // 5. NAVIGATION & SHELL RENDER
+    // Navigation & Shell Render
     // =========================================================================
     function renderNav() {
       const pendingCount = state.projects.filter(isPendingProject).length;
       const bdayTodayCount = members.filter(m => getBirthdayInfo(m.birthday).isToday).length;
       const items = [
         { id: 'overview', label: 'Overview', icon: 'layout-dashboard' },
+        { id: 'calendar', label: 'Calendar', icon: 'calendar-days' },
         { id: 'projects', label: 'Projects', icon: 'folder-kanban', badge: state.projects.length || '' },
         { id: 'reporting', label: 'Pending & MyLEO', icon: 'clipboard-check', badge: pendingCount || '', warn: pendingCount > 0 },
         { id: 'meetings', label: 'Meetings', icon: 'calendar-clock' },
@@ -642,6 +666,7 @@
 
       const titles = {
         overview: ['SJC Leo Hub', `${state.settings.clubName} • ${state.settings.leoYear}`],
+        calendar: ['Club Calendar', 'Projects, meetings, cutoffs & birthdays'],
         projects: ['Projects', `${state.projects.length} club project${state.projects.length === 1 ? '' : 's'}`],
         reporting: ['Pending & MyLEO', `Monthly cutoff: ${state.settings.deadlineDay || 5}th of every month`],
         meetings: ['Meetings', 'General & board meeting records'],
@@ -675,6 +700,7 @@
 
       const main = document.getElementById('main-content');
       if (ui.activeTab === 'overview') main.innerHTML = renderOverview();
+      else if (ui.activeTab === 'calendar') main.innerHTML = renderCalendar();
       else if (ui.activeTab === 'projects') main.innerHTML = renderProjects();
       else if (ui.activeTab === 'reporting') main.innerHTML = renderReporting();
       else if (ui.activeTab === 'meetings') main.innerHTML = renderMeetings();
@@ -687,7 +713,7 @@
     }
 
     // =========================================================================
-    // 6. TAB VIEWS
+    // View: Overview (Photo-First with Project Names Overlaid!)
     // =========================================================================
     function renderOverview() {
       const totalProjects = state.projects.filter(p => p.status !== 'Canceled').length;
@@ -713,7 +739,7 @@
           <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7">
             <h2 class="font-sans tracking-tight text-2xl sm:text-4xl font-bold text-white leading-tight drop-shadow">${esc(spotlight.title)}</h2>
             <div class="flex flex-wrap items-center gap-2 mt-3">
-              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">${esc(spotlight.avenue)}</span>
+              ${avenueBadge(spotlight.avenue, 'glass')}
               <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-navy-950/75 text-blue-100 border border-white/15 backdrop-blur-sm">${esc(getStatusMeta(spotlight.status).label)}</span>
               ${spotlight.chairperson ? `<span class="text-[11px] font-medium text-blue-100/90 ml-1">Chair: ${esc(spotlight.chairperson)}</span>` : ''}
             </div>
@@ -741,7 +767,7 @@
                   <div class="absolute bottom-4 left-4 right-4">
                     <div class="font-sans tracking-tight text-lg font-bold text-white leading-snug drop-shadow line-clamp-2">${esc(p.title)}</div>
                     <div class="flex items-center gap-2 mt-2">
-                      <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-sm truncate">${esc(p.avenue)}</span>
+                      ${avenueBadge(p.avenue, 'glass', 'text-[10px] px-2 py-0.5')}
                       <span class="text-[10px] font-semibold text-gold-400">${esc(getStatusMeta(p.status).label)}</span>
                     </div>
                   </div>
@@ -816,6 +842,163 @@
         </div>`;
     }
 
+    // =========================================================================
+    // View: Unified Club Calendar (Projects, Meetings, Cutoffs, Birthdays)
+    // =========================================================================
+    function getCalendarEvents(year, month) {
+      const events = [];
+      const pad = n => String(n).padStart(2, '0');
+      const monthPrefix = `${year}-${pad(month + 1)}-`;
+
+      state.projects.forEach(p => {
+        if (!p.targetDate || !p.targetDate.startsWith(monthPrefix)) return;
+        events.push({
+          day: parseInt(p.targetDate.slice(8, 10), 10),
+          type: 'project',
+          title: p.title,
+          meta: `${p.avenue} • ${getStatusMeta(p.status).label}`,
+          id: p.id,
+          dotCls: 'bg-sapphire-600 dark:bg-sapphire-400',
+          badgeCls: (AVENUE_META[p.avenue]?.badge) || 'bg-sapphire-50 text-sapphire-700 dark:bg-sapphire-600/20 dark:text-sapphire-400',
+          icon: AVENUE_META[p.avenue]?.icon || 'folder-kanban',
+          label: p.avenue || 'Project',
+        });
+      });
+
+      state.meetings.forEach(m => {
+        if (!m.date || !m.date.startsWith(monthPrefix)) return;
+        events.push({
+          day: parseInt(m.date.slice(8, 10), 10),
+          type: 'meeting',
+          title: m.title,
+          meta: `${m.type || 'Meeting'} • ${num(m.leosAttended)} Leos`,
+          id: m.id,
+          dotCls: 'bg-emerald-500',
+          badgeCls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
+          label: 'Meeting',
+        });
+      });
+
+      const cutoffDay = Math.min(28, Math.max(1, num(state.settings.deadlineDay) || 5));
+      events.push({
+        day: cutoffDay,
+        type: 'cutoff',
+        title: 'MyLEO Reporting Cutoff',
+        meta: 'Monthly submission deadline',
+        id: 'cutoff',
+        dotCls: 'bg-amber-500',
+        badgeCls: 'bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
+        label: 'Deadline',
+      });
+
+      members.forEach(m => {
+        const bi = getBirthdayInfo(m.birthday);
+        if (!bi.valid || bi.month !== month) return;
+        events.push({
+          day: bi.day,
+          type: 'birthday',
+          title: `${m.fullName}'s Birthday`,
+          meta: m.role || 'Member',
+          id: m.id,
+          dotCls: 'bg-gold-500',
+          badgeCls: 'gold-grad text-navy-950',
+          label: 'Birthday',
+        });
+      });
+
+      return events.sort((a, b) => a.day - b.day);
+    }
+
+    function renderCalendar() {
+      const y = ui.calYear;
+      const mo = ui.calMonth;
+      const firstDay = new Date(y, mo, 1).getDay();
+      const daysInMonth = new Date(y, mo + 1, 0).getDate();
+      const events = getCalendarEvents(y, mo);
+
+      const byDay = {};
+      events.forEach(ev => { (byDay[ev.day] = byDay[ev.day] || []).push(ev); });
+
+      const now = new Date();
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) cells.push('<div></div>');
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dayEvents = byDay[d] || [];
+        const sel = ui.calSelectedDay === d;
+        const isToday = now.getFullYear() === y && now.getMonth() === mo && now.getDate() === d;
+        const dotColors = [...new Set(dayEvents.map(e => e.dotCls))].slice(0, 4);
+
+        cells.push(`
+          <button type="button" data-club-cal-day="${d}" class="press min-h-[54px] sm:min-h-[64px] rounded-xl flex flex-col items-center justify-center gap-1.5 border text-xs font-semibold tabular transition ${
+            sel ? 'sapphire-grad text-white border-transparent shadow-md'
+            : dayEvents.length ? 'bg-sapphire-50/70 dark:bg-navy-800/90 border-sapphire-200/70 dark:border-sapphire-500/30'
+            : isToday ? 'border-gold-500'
+            : 'border-transparent hover:bg-sapphire-50/50 dark:hover:bg-navy-800/40'
+          }" style="${sel ? '' : 'color: var(--text-primary);'}">
+            <span>${d}</span>
+            ${dotColors.length ? `<span class="flex items-center gap-1">${dotColors.map(c => `<span class="w-1.5 h-1.5 rounded-full ${sel ? 'bg-white' : c}"></span>`).join('')}</span>` : ''}
+          </button>`);
+      }
+
+      const shown = ui.calSelectedDay ? (byDay[ui.calSelectedDay] || []) : events;
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold" style="color: var(--text-secondary);">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sapphire-600 dark:bg-sapphire-400"></span>Projects</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Meetings</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>MyLEO Cutoff</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-500"></span>Birthdays</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lux-card rounded-2xl p-5 lg:col-span-2 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" id="cal-prev-month" class="press p-2.5 rounded-xl lux-subtle" aria-label="Previous month"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                <div class="text-center">
+                  <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">${MONTH_NAMES[mo]} ${y}</h2>
+                  ${ui.calSelectedDay ? `<button type="button" id="cal-clear-day" class="text-[11px] font-bold text-sapphire-600 dark:text-sapphire-400 hover:underline">Show full month</button>` : ''}
+                </div>
+                <button type="button" id="cal-next-month" class="press p-2.5 rounded-xl lux-subtle" aria-label="Next month"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase opacity-55">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="grid grid-cols-7 gap-1.5">${cells.join('')}</div>
+            </div>
+
+            <div class="lux-card rounded-2xl p-5 space-y-3.5 h-fit">
+              <div class="flex items-center justify-between">
+                <h3 class="font-sans tracking-tight text-base font-bold" style="color: var(--text-primary);">
+                  ${ui.calSelectedDay ? `${ui.calSelectedDay} ${MONTH_SHORT[mo]}` : `${MONTH_SHORT[mo]} Schedule`}
+                </h3>
+                <span class="text-[11px] font-bold tabular" style="color: var(--text-secondary);">${shown.length} item${shown.length === 1 ? '' : 's'}</span>
+              </div>
+
+              ${shown.length === 0
+                ? `<div class="text-xs py-6 text-center" style="color: var(--text-secondary);">Nothing scheduled ${ui.calSelectedDay ? 'on this day' : 'this month'}.</div>`
+                : `<div class="space-y-2.5">${shown.map(ev => {
+                    const attr = ev.type === 'project' ? `data-open-project="${esc(ev.id)}"`
+                      : ev.type === 'birthday' ? `data-open-member="${esc(ev.id)}"`
+                      : ev.type === 'cutoff' ? `data-nav="reporting"`
+                      : `data-nav="meetings"`;
+                    return `
+                      <button type="button" ${attr} class="press w-full lux-subtle rounded-xl p-3.5 text-left flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold truncate" style="color: var(--text-primary);">${esc(ev.title)}</div>
+                          <div class="text-[11px] mt-0.5 truncate" style="color: var(--text-secondary);">${ev.day} ${MONTH_SHORT[mo]} • ${esc(ev.meta)}</div>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${ev.badgeCls}">${ev.icon ? `<i data-lucide="${ev.icon}" class="w-3 h-3 shrink-0"></i>` : ''}${esc(ev.label)}</span>
+                      </button>`;
+                  }).join('')}</div>`}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // View: Projects
+    // =========================================================================
     function renderProjects() {
       const q = ui.projectSearch.trim().toLowerCase();
       let list = state.projects.filter(p => {
@@ -833,7 +1016,7 @@
               <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"></i>
               <input id="project-search-input" type="search" value="${esc(ui.projectSearch)}" placeholder="Search projects or chairpersons…" class="lux-input w-full pl-10 pr-3 py-2.5 rounded-xl text-xs" />
             </div>
-            <div class="flex flex-wrap gap-2.5">
+            <div class="flex gap-2.5">
               <select id="project-status-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium">
                 <option value="All">All Statuses</option>
                 ${STATUS_LIST.map(s => `<option value="${esc(s)}" ${ui.projectStatusFilter === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
@@ -859,7 +1042,7 @@
                         <div class="absolute inset-0 photo-scrim"></div>
                         <div class="absolute bottom-3.5 left-4 right-4">
                           <div class="font-sans tracking-tight text-lg font-bold text-white leading-snug drop-shadow line-clamp-2">${esc(p.title)}</div>
-                          <div class="text-[11px] text-blue-100/90 mt-1">${esc(p.avenue)}</div>
+                          <div class="mt-2">${avenueBadge(p.avenue, 'glass', 'text-[10px] px-2 py-0.5')}</div>
                         </div>
                         ${hasPhoto && p.photos.length > 1 ? `<span class="absolute top-3 right-3 text-[10px] font-bold bg-navy-950/75 text-white px-2.5 py-1 rounded-full">+${p.photos.length - 1}</span>` : ''}
                       </button>
@@ -892,6 +1075,9 @@
         </div>`;
     }
 
+    // =========================================================================
+    // View: Pending & MyLEO Queue
+    // =========================================================================
     function renderReporting() {
       const pending = state.projects.filter(isPendingProject);
       const list = ui.reportingFilter === 'All' ? pending : pending.filter(p => p.status === ui.reportingFilter);
@@ -918,7 +1104,7 @@
                           : `<div class="w-16 h-16 rounded-xl shrink-0 navy-grad text-gold-400 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6"></i></div>`}
                         <div class="min-w-0">
                           <div class="font-sans tracking-tight text-base font-bold truncate" style="color: var(--text-primary);">${esc(p.title)}</div>
-                          <div class="text-xs mt-0.5" style="color: var(--text-secondary);">${esc(p.avenue)} • ${fmtDate(p.targetDate)} • ${esc(getStatusMeta(p.status).label)}</div>
+                          <div class="flex flex-wrap items-center gap-1.5 text-xs mt-1" style="color: var(--text-secondary);">${avenueBadge(p.avenue, 'solid', 'text-[10px] px-2 py-0.5')}<span>• ${fmtDate(p.targetDate)} • ${esc(getStatusMeta(p.status).label)}</span></div>
                           ${missing.length
                             ? `<div class="text-[11px] font-semibold text-amber-700 dark:text-amber-400 mt-1">Missing: ${missing.join(', ')}</div>`
                             : `<div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">Ready for MyLEO ✓</div>`}
@@ -935,6 +1121,9 @@
         </div>`;
     }
 
+    // =========================================================================
+    // View: Meetings
+    // =========================================================================
     function renderMeetings() {
       const sorted = [...state.meetings].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       const avgLeos = sorted.length ? Math.round(sorted.reduce((s, m) => s + num(m.leosAttended), 0) / sorted.length) : 0;
@@ -965,6 +1154,9 @@
         </div>`;
     }
 
+    // =========================================================================
+    // View: Members Birthdays
+    // =========================================================================
     function renderBirthdays() {
       const enriched = members
         .map(m => ({ ...m, binfo: getBirthdayInfo(m.birthday) }))
@@ -1059,6 +1251,9 @@
         </div>`;
     }
 
+    // =========================================================================
+    // View: Member Details
+    // =========================================================================
     function renderMembers() {
       const q = ui.memberSearch.trim().toLowerCase();
       const filtered = members.filter(m => {
@@ -1119,6 +1314,9 @@
         </div>`;
     }
 
+    // =========================================================================
+    // View: Settings & Backup (NO preview role-switch buttons!)
+    // =========================================================================
     function renderSettings() {
       const isDark = document.documentElement.classList.contains('dark');
       return `
@@ -1173,7 +1371,7 @@
     }
 
     // =========================================================================
-    // 7. DRAWERS & MODALS
+    // Drawer: Project Details / Edit / Photos / MyLEO Blocks
     // =========================================================================
     function renderDrawer() {
       if (ui.drawerType === 'member') return renderMemberDrawer();
@@ -1274,7 +1472,7 @@
           <button type="button" id="close-drawer-btn" class="press absolute top-4 right-4 p-2 rounded-full bg-navy-950/70 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
           <div class="absolute bottom-4 left-5 right-5">
             <div class="font-sans tracking-tight text-xl font-bold text-white leading-tight drop-shadow">${esc(p.title)}</div>
-            <div class="text-[11px] text-blue-100/90 mt-1">${esc(p.avenue)}</div>
+            <div class="mt-2">${avenueBadge(p.avenue, 'glass')}</div>
           </div>
         </div>
         <div class="p-5 flex-1 space-y-5">
@@ -1391,6 +1589,9 @@
       }));
     }
 
+    // =========================================================================
+    // Modals: New Project, Log Meeting, Add/Edit Member
+    // =========================================================================
     function openNewProjectModal() {
       openModal(`
         <div class="flex items-center justify-between mb-4"><h2 class="font-sans tracking-tight text-xl font-bold">New Project</h2><button type="button" id="modal-close" class="p-1.5 rounded-lg lux-subtle"><i data-lucide="x" class="w-4 h-4"></i></button></div>
@@ -1494,7 +1695,7 @@
     }
 
     // =========================================================================
-    // 8. EVENT BINDING & SYNC
+    // Event Binding
     // =========================================================================
     function bindPageEvents() {
       document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => {
@@ -1545,6 +1746,25 @@
         render(); showToast('Meeting removed', 'amber');
       }));
 
+      // Club Calendar
+      document.getElementById('cal-prev-month')?.addEventListener('click', () => {
+        ui.calMonth--; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear--; }
+        ui.calSelectedDay = null; render();
+      });
+      document.getElementById('cal-next-month')?.addEventListener('click', () => {
+        ui.calMonth++; if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear++; }
+        ui.calSelectedDay = null; render();
+      });
+      document.getElementById('cal-clear-day')?.addEventListener('click', () => {
+        ui.calSelectedDay = null; render();
+      });
+      document.querySelectorAll('[data-club-cal-day]').forEach(btn => btn.addEventListener('click', () => {
+        const d = Number(btn.dataset.clubCalDay);
+        ui.calSelectedDay = ui.calSelectedDay === d ? null : d;
+        render();
+      }));
+
+      // Filters
       document.getElementById('project-search-input')?.addEventListener('input', e => { ui.projectSearch = e.target.value; render(); const el = document.getElementById('project-search-input'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
       document.getElementById('project-status-filter')?.addEventListener('change', e => { ui.projectStatusFilter = e.target.value; render(); });
       document.getElementById('project-avenue-filter')?.addEventListener('change', e => { ui.projectAvenueFilter = e.target.value; render(); });
@@ -1552,6 +1772,7 @@
       document.getElementById('member-status-filter')?.addEventListener('change', e => { ui.memberStatusFilter = e.target.value; render(); });
       document.getElementById('member-fee-filter')?.addEventListener('change', e => { ui.memberFeeFilter = e.target.value; render(); });
 
+      // Birthdays
       document.querySelectorAll('[data-bday-view]').forEach(btn => btn.addEventListener('click', () => { ui.bdayView = btn.dataset.bdayView; render(); }));
       document.getElementById('bday-prev-month')?.addEventListener('click', () => { ui.bdayCalMonth--; if (ui.bdayCalMonth < 0) { ui.bdayCalMonth = 11; ui.bdayCalYear--; } ui.bdaySelectedDay = null; render(); });
       document.getElementById('bday-next-month')?.addEventListener('click', () => { ui.bdayCalMonth++; if (ui.bdayCalMonth > 11) { ui.bdayCalMonth = 0; ui.bdayCalYear++; } ui.bdaySelectedDay = null; render(); });
@@ -1561,10 +1782,12 @@
         if (m) copyText(`Happy Birthday ${m.fullName}! Wishing you a blessed and joyful year ahead from the Leo Club of St. Joseph's College!`, 'Birthday wish copied!');
       }));
 
+      // Create buttons
       document.getElementById('new-meeting-btn')?.addEventListener('click', openNewMeetingModal);
       document.getElementById('add-bday-btn')?.addEventListener('click', () => openMemberModal(null));
       document.getElementById('add-member-btn')?.addEventListener('click', () => openMemberModal(null));
 
+      // Settings
       document.getElementById('copy-viewer-link-btn')?.addEventListener('click', () => copyText(buildLiveShareUrl('viewer'), 'Read-only link copied!'));
       document.getElementById('btn-export-json')?.addEventListener('click', exportJSON);
       document.getElementById('btn-import-json')?.addEventListener('click', () => document.getElementById('import-json-input').click());
@@ -1600,6 +1823,7 @@
       });
     }
 
+    // Global static listeners
     document.getElementById('header-new-project-btn')?.addEventListener('click', openNewProjectModal);
     document.getElementById('drawer-backdrop').addEventListener('click', e => { if (e.target.id === 'drawer-backdrop') closeDrawer(); });
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
@@ -1619,6 +1843,7 @@
       r.readAsText(f); e.target.value = '';
     });
 
+    // Live Google Sheets Sync
     function syncLive() {
       const badge = document.getElementById('mode-badge-title');
       const dot = document.getElementById('sidebar-status-dot');
