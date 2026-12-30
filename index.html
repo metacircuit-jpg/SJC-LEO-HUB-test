@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>SJC Leo Hub — Leo Club of St. Joseph's College</title>
 
+  <!-- Clean Modern Sans Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -20,9 +21,28 @@
             sans: ['"Inter"', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            navy: { 950: '#050E1D', 900: '#081B33', 850: '#0C1B33', 800: '#102544', 700: '#1A365D' },
-            sapphire: { 50: '#EEF4FF', 100: '#DBE8FF', 200: '#BFD7FF', 400: '#5A8BFF', 500: '#2E66F5', 600: '#1A4ED8', 700: '#143EB0' },
-            gold: { 100: '#FAF2DF', 400: '#DFB963', 500: '#C59B42', 600: '#A67F2E' },
+            navy: {
+              950: '#050E1D',
+              900: '#081B33',
+              850: '#0C1B33',
+              800: '#102544',
+              700: '#1A365D',
+            },
+            sapphire: {
+              50: '#EEF4FF',
+              100: '#DBE8FF',
+              200: '#BFD7FF',
+              400: '#5A8BFF',
+              500: '#2E66F5',
+              600: '#1A4ED8',
+              700: '#143EB0',
+            },
+            gold: {
+              100: '#FAF2DF',
+              400: '#DFB963',
+              500: '#C59B42',
+              600: '#A67F2E',
+            },
             porcelain: '#F8FAFD',
           }
         }
@@ -33,52 +53,130 @@
 
   <style>
     :root {
-      --bg-page: #F8FAFD; --bg-card: #FFFFFF; --bg-subtle: #F1F5FB; --border-line: #E2EAF4;
-      --text-primary: #081B33; --text-secondary: #51627A;
+      --bg-page: #F8FAFD;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5FB;
+      --border-line: #E2EAF4;
+      --text-primary: #081B33;
+      --text-secondary: #51627A;
       --shadow-card: 0 10px 30px -12px rgba(8, 27, 51, 0.08), 0 2px 6px rgba(8, 27, 51, 0.03);
       --shadow-hover: 0 18px 36px -14px rgba(26, 78, 216, 0.16);
     }
     html.dark {
-      --bg-page: #050E1D; --bg-card: #0C1B33; --bg-subtle: #112442; --border-line: rgba(148, 184, 235, 0.15);
-      --text-primary: #F4F7FC; --text-secondary: #9BB0CC;
+      --bg-page: #050E1D;
+      --bg-card: #0C1B33;
+      --bg-subtle: #112442;
+      --border-line: rgba(148, 184, 235, 0.15);
+      --text-primary: #F4F7FC;
+      --text-secondary: #9BB0CC;
       --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
       --shadow-hover: 0 18px 40px -14px rgba(46, 102, 245, 0.25);
     }
+
     body {
       font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-page); color: var(--text-primary);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .lux-card { background-color: var(--bg-card); border: 1px solid var(--border-line); box-shadow: var(--shadow-card); transition: all 0.22s ease; }
-    .lux-card-hover:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
-    .lux-subtle { background-color: var(--bg-subtle); border: 1px solid var(--border-line); }
-    .lux-input { background-color: var(--bg-card); border: 1px solid var(--border-line); color: var(--text-primary); }
-    .lux-input:focus { outline: none; border-color: #1A4ED8; box-shadow: 0 0 0 3px rgba(26, 78, 216, 0.15); }
-    html.dark .lux-input:focus { border-color: #5A8BFF; box-shadow: 0 0 0 3px rgba(90, 139, 255, 0.2); }
-    .sapphire-grad { background: linear-gradient(135deg, #1A4ED8 0%, #0E349A 100%); }
-    .navy-grad { background: linear-gradient(145deg, #081B33 0%, #102B52 60%, #143B73 100%); }
-    .gold-grad { background: linear-gradient(135deg, #DFB963 0%, #C59B42 100%); }
-    .photo-scrim { background: linear-gradient(to top, rgba(5, 14, 29, 0.92) 0%, rgba(5, 14, 29, 0.48) 48%, rgba(5, 14, 29, 0.08) 100%); }
+
+    .lux-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.22s ease, transform 0.2s ease;
+    }
+    .lux-card-hover:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+    .lux-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+    }
+    .lux-input {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .lux-input:focus {
+      outline: none;
+      border-color: #1A4ED8;
+      box-shadow: 0 0 0 3px rgba(26, 78, 216, 0.15);
+    }
+    html.dark .lux-input:focus {
+      border-color: #5A8BFF;
+      box-shadow: 0 0 0 3px rgba(90, 139, 255, 0.2);
+    }
+
+    .sapphire-grad {
+      background: linear-gradient(135deg, #1A4ED8 0%, #0E349A 100%);
+    }
+    .navy-grad {
+      background: linear-gradient(145deg, #081B33 0%, #102B52 60%, #143B73 100%);
+    }
+    .gold-grad {
+      background: linear-gradient(135deg, #DFB963 0%, #C59B42 100%);
+    }
+    .photo-scrim {
+      background: linear-gradient(to top, rgba(5, 14, 29, 0.92) 0%, rgba(5, 14, 29, 0.48) 48%, rgba(5, 14, 29, 0.08) 100%);
+    }
+
     .tabular { font-variant-numeric: tabular-nums; }
     .press:active { transform: scale(0.98); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .theme-pill { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 9999px; background: var(--bg-subtle); border: 1px solid var(--border-line); }
-    .theme-pill-btn { width: 30px; height: 28px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: all 0.2s ease; }
-    html.light .theme-pill-btn[data-theme-opt="light"] { background: #FFFFFF; color: #081B33; box-shadow: 0 2px 6px rgba(8, 27, 51, 0.12); }
-    html.dark .theme-pill-btn[data-theme-opt="dark"] { background: #1A4ED8; color: #FFFFFF; box-shadow: 0 2px 8px rgba(26, 78, 216, 0.45); }
+
+    /* Pill theme switch */
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+    }
+    .theme-pill-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    html.light .theme-pill-btn[data-theme-opt="light"] {
+      background: #FFFFFF;
+      color: #081B33;
+      box-shadow: 0 2px 6px rgba(8, 27, 51, 0.12);
+    }
+    html.dark .theme-pill-btn[data-theme-opt="dark"] {
+      background: #1A4ED8;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(26, 78, 216, 0.45);
+    }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 125, 160, 0.28); border-radius: 9999px; }
+
+    /* Drawer animations */
     .slide-over { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
 <body class="min-h-screen antialiased">
 
   <div class="min-h-screen flex flex-col">
+    <!-- Top Header + Spacious Horizontal Tabs Bar -->
     <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent); border-color: var(--border-line);">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 pb-2.5 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2.5">
-            <h1 id="page-title" class="font-sans text-lg sm:text-xl font-extrabold tracking-tight truncate leading-tight">SJC Leo Hub</h1>
+            <h1 id="page-title" class="font-sans text-lg sm:text-xl font-extrabold tracking-tight truncate leading-tight" style="color: var(--text-primary);">SJC Leo Hub</h1>
             <span id="sidebar-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Sync status"></span>
           </div>
           <p id="page-subtitle" class="text-[11px] truncate mt-0.5" style="color: var(--text-secondary);">Leo Club of St. Joseph's College • District 306 D7</p>
@@ -88,6 +186,7 @@
           <span id="mode-badge-title" class="hidden md:inline-flex items-center text-[11px] font-semibold px-2.5 py-1 rounded-full lux-subtle" style="color: var(--text-secondary);">Syncing…</span>
           <span id="role-pill" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sapphire-50 text-sapphire-700 dark:bg-navy-800 dark:text-sapphire-400">View</span>
 
+          <!-- Sun / Moon Pill Toggle -->
           <div class="theme-pill" role="group" aria-label="Color theme">
             <button type="button" data-theme-opt="light" class="theme-pill-btn press" title="Light Mode" aria-label="Switch to Light Mode">
               <i data-lucide="sun" class="w-3.5 h-3.5"></i>
@@ -103,36 +202,43 @@
         </div>
       </div>
 
+      <!-- Spacious Horizontal Tabs Right at the Top -->
       <div class="border-t" style="border-color: var(--border-line);">
         <nav id="top-tabs-nav" aria-label="Primary navigation" class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"></nav>
       </div>
 
+      <!-- Chair / Read-Only Role Banner -->
       <div id="role-banner" class="hidden border-t" style="border-color: var(--border-line); background-color: var(--bg-subtle);">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2 min-w-0">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sapphire-600 dark:text-sapphire-400 shrink-0"></i>
-            <span id="role-banner-text" class="font-medium truncate"></span>
+            <span id="role-banner-text" class="font-medium truncate" style="color: var(--text-primary);"></span>
           </div>
           <button id="role-banner-back" type="button" class="hidden text-sapphire-600 dark:text-sapphire-400 font-bold hover:underline whitespace-nowrap">Exit Preview</button>
         </div>
       </div>
     </header>
 
+    <!-- Main Page Content -->
     <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-16"></main>
   </div>
 
+  <!-- Slide-Over Drawer (Project Details / Member Profile) -->
   <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm hidden flex justify-end">
-    <div id="drawer-panel" class="w-full max-w-xl h-full overflow-y-auto shadow-2xl slide-over translate-x-full flex flex-col" style="background-color: var(--bg-card); color: var(--text-primary);">
+    <div id="drawer-panel" class="w-full max-w-xl h-full overflow-y-auto shadow-2xl slide-over translate-x-full flex flex-col"
+      style="background-color: var(--bg-card); color: var(--text-primary);">
       <div id="drawer-content" class="flex-1 flex flex-col"></div>
     </div>
   </div>
 
+  <!-- Modal -->
   <div id="modal-backdrop" class="fixed inset-0 z-50 bg-navy-950/65 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div id="modal-panel" class="lux-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-6 shadow-2xl">
       <div id="modal-content"></div>
     </div>
   </div>
 
+  <!-- Lightbox -->
   <div id="lightbox" class="fixed inset-0 z-[60] bg-navy-950/95 hidden flex-col items-center justify-center p-4">
     <button id="lightbox-close" type="button" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Close image">
       <i data-lucide="x" class="w-5 h-5"></i>
@@ -141,10 +247,16 @@
     <p id="lightbox-caption" class="text-blue-100 text-sm font-medium mt-4 text-center max-w-xl"></p>
   </div>
 
+  <!-- Toast -->
   <div id="toast-host" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Hidden file inputs -->
   <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
 
   <script>
+    // =========================================================================
+    // LIVE CONFIGURATION — Security: secretaryKey is NOT stored here!
+    // =========================================================================
     const LIVE_CONFIG = {
       apiUrl: 'https://script.google.com/macros/s/AKfycbxe6Pg0EEddzWWYdhzIUgxS6_uW6VZOqMd7V5NwUmTFNEhHkeGPIdkuL9syc4rw-oARbA/exec',
       viewerKey: 'sjc-view-change-me-2026',
@@ -170,7 +282,9 @@
       const reqRole = (get('role') || 'viewer').toLowerCase();
       const key = get('key');
       const projectId = get('project');
-      if ((reqRole === 'secretary' || reqRole === 'chair') && key) return { role: reqRole, key, projectId };
+      if ((reqRole === 'secretary' || reqRole === 'chair') && key) {
+        return { role: reqRole, key, projectId };
+      }
       return { role: 'viewer', key: LIVE_CONFIG.viewerKey, projectId: '' };
     }
 
@@ -180,27 +294,39 @@
     async function apiGet(overrideAuth) {
       const a = overrideAuth || liveAuth;
       const url = `${LIVE_CONFIG.apiUrl}?role=${encodeURIComponent(a.role)}&key=${encodeURIComponent(a.key)}&project=${encodeURIComponent(a.projectId || '')}&_t=${Date.now()}`;
-      return await (await fetch(url)).json();
+      const res = await fetch(url);
+      return await res.json();
     }
 
     async function apiPost(action, payload) {
       if (!isLiveMode) return null;
       const body = Object.assign({ action, role: liveAuth.role, key: liveAuth.key, projectId: liveAuth.projectId }, payload || {});
-      return await (await fetch(LIVE_CONFIG.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })).json();
+      const res = await fetch(LIVE_CONFIG.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+      });
+      return await res.json();
     }
 
     function buildLiveShareUrl(role, project) {
       const base = window.location.origin + window.location.pathname;
       if (role === 'viewer') return base;
-      if (role === 'chair' && project) return `${base}?role=chair&project=${encodeURIComponent(project.id)}&key=${encodeURIComponent(project.chairKey || (project.id + '-edit'))}`;
+      if (role === 'chair' && project) {
+        const ck = project.chairKey || (project.id + '-edit');
+        return `${base}?role=chair&project=${encodeURIComponent(project.id)}&key=${encodeURIComponent(ck)}`;
+      }
       return `${base}?role=secretary&key=${encodeURIComponent(liveAuth.key)}`;
     }
 
     function extractDriveId(url, fallbackId) {
       const raw = String(url || '');
-      const m1 = raw.match(/[?&]id=([a-zA-Z0-9_-]{10,})/) || raw.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/);
+      const m1 = raw.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      const m2 = raw.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/);
       if (m1) return m1[1];
-      return (fallbackId && !String(fallbackId).startsWith('ph-')) ? String(fallbackId) : '';
+      if (m2) return m2[1];
+      if (fallbackId && !String(fallbackId).startsWith('ph-')) return String(fallbackId);
+      return '';
     }
     function driveImgPrimary(ph) {
       if (!ph) return '';
@@ -217,25 +343,86 @@
       return id ? `https://lh3.googleusercontent.com/d/${id}=w1000` : '';
     }
 
-    const AVENUES = ['Environment', 'Education & Youth', 'Health & Sight', 'Hunger Relief', 'Community Service', 'Fundraising', 'Club Administration', 'Leadership & Fellowship', 'PR & Marketing'];
+    // =========================================================================
+    // Constants & Default Data
+    // =========================================================================
+    const AVENUES = [
+      'Environment',
+      'Education & Youth',
+      'Health & Sight',
+      'Hunger Relief',
+      'Community Service',
+      'Fundraising',
+      'Club Administration',
+      'Leadership & Fellowship',
+      'PR & Marketing',
+    ];
+    const AVENUE_META = {
+      'Environment': { icon: 'leaf', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30', glass: 'bg-emerald-500/25 text-emerald-100 border-emerald-300/35' },
+      'Education & Youth': { icon: 'graduation-cap', badge: 'bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30', glass: 'bg-sky-500/25 text-sky-100 border-sky-300/35' },
+      'Health & Sight': { icon: 'heart-pulse', badge: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30', glass: 'bg-rose-500/25 text-rose-100 border-rose-300/35' },
+      'Hunger Relief': { icon: 'utensils', badge: 'bg-orange-50 text-orange-700 border-orange-200/80 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/30', glass: 'bg-orange-500/25 text-orange-100 border-orange-300/35' },
+      'Community Service': { icon: 'hand-heart', badge: 'bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-500/15 dark:text-teal-300 dark:border-teal-500/30', glass: 'bg-teal-500/25 text-teal-100 border-teal-300/35' },
+      'Fundraising': { icon: 'coins', badge: 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30', glass: 'bg-amber-500/25 text-amber-100 border-amber-300/35' },
+      'Club Administration': { icon: 'briefcase', badge: 'bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-slate-500/20 dark:text-slate-200 dark:border-slate-400/30', glass: 'bg-white/20 text-white border-white/25' },
+      'Leadership & Fellowship': { icon: 'award', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30', glass: 'bg-indigo-500/25 text-indigo-100 border-indigo-300/35' },
+      'PR & Marketing': { icon: 'megaphone', badge: 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30', glass: 'bg-violet-500/25 text-violet-100 border-violet-300/35' },
+    };
+
+    function avenueBadge(avenue, variant = 'solid', extraCls = '') {
+      const name = avenue || 'Community Service';
+      const meta = AVENUE_META[name] || {
+        icon: 'sparkles',
+        badge: 'bg-sapphire-50 text-sapphire-700 border-sapphire-200/80 dark:bg-sapphire-500/15 dark:text-sapphire-300 dark:border-sapphire-500/30',
+        glass: 'bg-white/20 text-white border-white/25',
+      };
+      const tone = variant === 'glass' ? `${meta.glass} backdrop-blur-sm` : meta.badge;
+      return `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border leading-none whitespace-nowrap ${tone} ${extraCls}"><i data-lucide="${meta.icon}" class="w-3.5 h-3.5 shrink-0"></i><span>${esc(name)}</span></span>`;
+    }
+
     const STATUS_LIST = ['Planned', 'In Progress', 'Needs Details', 'Ready to Submit', 'Reported on MyLEO', 'Canceled'];
     const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     function defaultState() {
-      return { settings: { clubName: "Leo Club of St. Joseph's College", district: 'District 306 D7', leoYear: '2026/2027', currency: 'LKR', deadlineDay: 5 }, projects: [], meetings: [] };
+      return {
+        settings: {
+          clubName: "Leo Club of St. Joseph's College",
+          district: 'District 306 D7',
+          leoYear: '2026/2027',
+          currency: 'LKR',
+          deadlineDay: 5,
+        },
+        projects: [],
+        meetings: [],
+      };
     }
+
+    function defaultMembers() {
+      return [];
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sjc_leo_hub_v3');
         if (!raw) return defaultState();
         const p = JSON.parse(raw);
-        return { settings: Object.assign(defaultState().settings, p.settings || {}), projects: Array.isArray(p.projects) ? p.projects : [], meetings: Array.isArray(p.meetings) ? p.meetings : [] };
+        return {
+          settings: Object.assign(defaultState().settings, p.settings || {}),
+          projects: Array.isArray(p.projects) ? p.projects : [],
+          meetings: Array.isArray(p.meetings) ? p.meetings : [],
+        };
       } catch (e) { return defaultState(); }
     }
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
     function loadMembers() {
-      try { const parsed = JSON.parse(localStorage.getItem(MEMBERS_KEY) || '[]'); return Array.isArray(parsed) ? parsed : []; } catch (e) { return []; }
+      try {
+        const raw = localStorage.getItem(MEMBERS_KEY) || localStorage.getItem('sjc_leo_members_v3');
+        if (!raw) return defaultMembers();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : defaultMembers();
+      } catch (e) { return defaultMembers(); }
     }
     function saveMembers() { try { localStorage.setItem(MEMBERS_KEY, JSON.stringify(members)); } catch (e) {} }
 
@@ -244,70 +431,82 @@
     const nowInit = new Date();
 
     let ui = {
-      activeTab: 'overview', role: isLiveMode ? liveAuth.role : 'secretary', chairProjectId: '',
-      projectSearch: '', projectStatusFilter: 'All', projectAvenueFilter: 'All', reportingFilter: 'All',
-      calMonth: nowInit.getMonth(), calYear: nowInit.getFullYear(), calSelectedDay: null,
-      bdayView: 'list', bdayCalMonth: nowInit.getMonth(), bdayCalYear: nowInit.getFullYear(), bdaySelectedDay: null,
-      memberSearch: '', memberStatusFilter: 'All', memberFeeFilter: 'All',
-      drawerType: null, openProjectId: null, drawerTab: 'details', openMemberId: null,
+      activeTab: 'overview',
+      role: isLiveMode ? liveAuth.role : 'secretary',
+      chairProjectId: '',
+      projectSearch: '',
+      projectStatusFilter: 'All',
+      projectAvenueFilter: 'All',
+      reportingFilter: 'All',
+      calMonth: nowInit.getMonth(),
+      calYear: nowInit.getFullYear(),
+      calSelectedDay: null,
+      bdayView: 'list',
+      bdayCalMonth: nowInit.getMonth(),
+      bdayCalYear: nowInit.getFullYear(),
+      bdaySelectedDay: null,
+      memberSearch: '',
+      memberStatusFilter: 'All',
+      memberFeeFilter: 'All',
+      drawerType: null,
+      openProjectId: null,
+      drawerTab: 'details',
+      openMemberId: null,
     };
 
-    function esc(v) { return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    // =========================================================================
+    // Helpers
+    // =========================================================================
+    function esc(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
     function num(v) { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 0; }
     function fmtMoney(v) { return `${state.settings.currency || 'LKR'} ${num(v).toLocaleString('en-US')}`; }
     function calcHours(p) { return Math.round((num(p.leoVolunteers) + num(p.nonMemberVolunteers)) * num(p.hoursPerVolunteer) * 10) / 10; }
     function getEffectivePeople(p) { return p.isJoint && num(p.clubShareBeneficiaries) > 0 ? num(p.clubShareBeneficiaries) : num(p.peopleServed); }
     function getEffectiveSpent(p) { return p.isJoint && num(p.clubShareFunds) > 0 ? num(p.clubShareFunds) : num(p.fundsSpent); }
     function isAdmin() { return ui.role === 'secretary'; }
-    function canEditProject(p) { return Boolean(p && (ui.role === 'secretary' || (ui.role === 'chair' && p.id === ui.chairProjectId && !p.locked))); }
+    function canCreateProject() { return ui.role === 'secretary' || ui.role === 'chair'; }
+    function canEditProject(p) { return Boolean(p && !p.locked && (ui.role === 'secretary' || ui.role === 'chair')); }
     function todayISO() { return new Date().toISOString().slice(0, 10); }
-    function hasLoggedWork(p) { return (num(p.leoVolunteers) + num(p.nonMemberVolunteers) > 0) || num(p.peopleServed) > 0 || num(p.fundsSpent) > 0 || (Array.isArray(p.photos) && p.photos.length > 0); }
-    function isPendingProject(p) { return p.status !== 'Canceled' && (p.status === 'Needs Details' || p.status === 'Ready to Submit' || ((p.status === 'Planned' || p.status === 'In Progress') && hasLoggedWork(p))); }
+
+    function hasLoggedWork(p) {
+      return (num(p.leoVolunteers) + num(p.nonMemberVolunteers) > 0) || num(p.peopleServed) > 0 || num(p.fundsSpent) > 0 || (Array.isArray(p.photos) && p.photos.length > 0);
+    }
+    function isPendingProject(p) {
+      return p.status !== 'Canceled' && (p.status === 'Needs Details' || p.status === 'Ready to Submit' || ((p.status === 'Planned' || p.status === 'In Progress') && hasLoggedWork(p)));
+    }
 
     function fmtDate(iso) {
       if (!iso) return 'TBD';
       const d = new Date(iso + 'T00:00:00');
-      return isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     }
     function fmtBirthdayShort(iso) {
       if (!iso) return 'Not set';
       const parts = String(iso).split('-');
       if (parts.length < 3) return iso;
-      const m = parseInt(parts[1], 10) - 1, d = parseInt(parts[2], 10);
-      return (m < 0 || m > 11 || !d) ? iso : `${d} ${MONTH_SHORT[m]}`;
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      if (m < 0 || m > 11 || !d) return iso;
+      return `${d} ${MONTH_SHORT[m]}`;
     }
     function getBirthdayInfo(iso) {
       if (!iso) return { valid: false, daysRemaining: 999, isToday: false, month: -1, day: -1 };
       const parts = String(iso).split('-');
       if (parts.length < 3) return { valid: false, daysRemaining: 999, isToday: false, month: -1, day: -1 };
-      const m = parseInt(parts[1], 10) - 1, d = parseInt(parts[2], 10);
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
       const today = new Date(); today.setHours(0, 0, 0, 0);
       let next = new Date(today.getFullYear(), m, d); next.setHours(0, 0, 0, 0);
       if (next < today) next = new Date(today.getFullYear() + 1, m, d);
       const diff = Math.round((next - today) / 86400000);
       return { valid: true, daysRemaining: diff, isToday: diff === 0, month: m, day: d };
     }
-    function initials(name) { const p = String(name || 'L').trim().split(/\s+/); return (p[0]?.[0] || '') + (p[1]?.[0] || p[0]?.[1] || ''); }
-
-    // Colored Avenue badges with Lucide icons[cite: 3]
-    function getAvenueMeta(avenue) {
-      const map = {
-        'Environment': { icon: 'leaf', pill: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30', photoPill: 'bg-emerald-600/85 text-white' },
-        'Education & Youth': { icon: 'book-open', pill: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30', photoPill: 'bg-amber-600/85 text-white' },
-        'Health & Sight': { icon: 'heart', pill: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30', photoPill: 'bg-rose-600/85 text-white' },
-        'Hunger Relief': { icon: 'utensils', pill: 'bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/30', photoPill: 'bg-orange-600/85 text-white' },
-        'Community Service': { icon: 'globe', pill: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30', photoPill: 'bg-sky-600/85 text-white' },
-        'Fundraising': { icon: 'coins', pill: 'bg-yellow-50 text-yellow-800 border-yellow-200 dark:bg-yellow-500/15 dark:text-yellow-300 dark:border-yellow-500/30', photoPill: 'bg-yellow-600/85 text-white' },
-        'Club Administration': { icon: 'briefcase', pill: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-500/15 dark:text-slate-300 dark:border-slate-500/30', photoPill: 'bg-slate-700/85 text-white' },
-        'Leadership & Fellowship': { icon: 'sparkles', pill: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30', photoPill: 'bg-violet-600/85 text-white' },
-        'PR & Marketing': { icon: 'megaphone', pill: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-500/15 dark:text-fuchsia-300 dark:border-fuchsia-500/30', photoPill: 'bg-fuchsia-600/85 text-white' },
-      };
-      return map[avenue] || { icon: 'tag', pill: 'bg-sapphire-50 text-sapphire-700 border-sapphire-200 dark:bg-sapphire-600/20 dark:text-sapphire-300 dark:border-sapphire-500/30', photoPill: 'bg-sapphire-600/85 text-white' };
-    }
-    function avenueBadge(avenue, onPhoto = false) {
-      const m = getAvenueMeta(avenue);
-      const cls = onPhoto ? `${m.photoPill} border border-white/15 backdrop-blur-sm` : `${m.pill} border`;
-      return `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap ${cls}"><i data-lucide="${m.icon}" class="w-3 h-3 shrink-0"></i><span>${esc(avenue)}</span></span>`;
+    function initials(name) {
+      const p = String(name || 'L').trim().split(/\s+/);
+      return (p[0]?.[0] || '') + (p[1]?.[0] || p[0]?.[1] || '');
     }
 
     function getStatusMeta(status) {
@@ -317,6 +516,7 @@
         'Needs Details': { label: 'Needs Details', pill: 'bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300' },
         'Ready to Submit': { label: 'Ready to Submit', pill: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' },
         'Reported on MyLEO': { label: 'Reported', pill: 'bg-emerald-600 text-white' },
+        'Reported on Lion Portal': { label: 'Reported', pill: 'bg-emerald-600 text-white' },
         'Canceled': { label: 'Canceled', pill: 'bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300' },
       };
       return map[status] || map['Planned'];
@@ -331,46 +531,70 @@
       if (!Array.isArray(p.photos) || p.photos.length === 0) miss.push('Photo');
       return miss;
     }
-    function getCompletionPct(p) { return Math.round(((5 - getMissingFields(p).length) / 5) * 100); }
+
+    function getCompletionPct(p) {
+      const total = 5;
+      const done = total - getMissingFields(p).length;
+      return Math.round((done / total) * 100);
+    }
+
     function getChairedProjectsForMember(m) {
       const name = String(m.fullName || '').trim().toLowerCase();
       const auto = state.projects.filter(p => name && String(p.chairperson || '').trim().toLowerCase().includes(name)).map(p => p.title);
-      return [...new Set([...auto, ...(Array.isArray(m.chairedProjects) ? m.chairedProjects : [])])].filter(Boolean);
+      const manual = Array.isArray(m.chairedProjects) ? m.chairedProjects : [];
+      return [...new Set([...auto, ...manual])].filter(Boolean);
     }
+
     function getCutoffCountdown() {
       const day = Math.min(28, Math.max(1, num(state.settings.deadlineDay) || 5));
       const now = new Date(); now.setHours(0, 0, 0, 0);
       let next = new Date(now.getFullYear(), now.getMonth(), day);
       if (next < now) next = new Date(now.getFullYear(), now.getMonth() + 1, day);
-      return { days: Math.round((next - now) / 86400000), label: next.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) };
+      const days = Math.round((next - now) / 86400000);
+      return { days, label: next.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) };
     }
 
     function showToast(msg, tone = 'navy') {
       const host = document.getElementById('toast-host');
       const el = document.createElement('div');
-      const colors = { green: 'bg-emerald-700 text-white', amber: 'bg-amber-600 text-white', rose: 'bg-rose-700 text-white', navy: 'bg-navy-900 text-white dark:bg-sapphire-600' };
+      const colors = {
+        green: 'bg-emerald-700 text-white',
+        amber: 'bg-amber-600 text-white',
+        rose: 'bg-rose-700 text-white',
+        navy: 'bg-navy-900 text-white dark:bg-sapphire-600',
+      };
       el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl flex items-center gap-2 transition-all duration-300 ${colors[tone] || colors.navy}`;
       el.textContent = msg;
       host.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; setTimeout(() => el.remove(), 300); }, 2800);
     }
 
     async function copyText(text, okMsg = 'Copied!') {
       try { await navigator.clipboard.writeText(text); showToast(okMsg, 'green'); }
-      catch (e) { showToast('Could not copy', 'amber'); }
+      catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(okMsg, 'green'); } catch (err) { showToast('Could not copy', 'amber'); }
+        ta.remove();
+      }
     }
 
     function imgTag(ph, alt, extraCls = '') {
-      const src = driveImgPrimary(ph), fb = driveImgFallback(ph);
+      const src = driveImgPrimary(ph);
+      const fb = driveImgFallback(ph);
       return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" class="${extraCls}" data-fb="${esc(fb)}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;}else{this.style.display='none';}" />`;
     }
 
     function openLightbox(src, caption) {
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox-caption').textContent = caption || '';
-      const lb = document.getElementById('lightbox'); lb.classList.remove('hidden'); lb.classList.add('flex');
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden'); lb.classList.add('flex');
     }
-    function closeLightbox() { const lb = document.getElementById('lightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden'); lb.classList.remove('flex');
+    }
 
     function openModal(html) {
       document.getElementById('modal-content').innerHTML = html;
@@ -379,14 +603,30 @@
     }
     function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
     function openConfirmModal(title, message, confirmLabel, onConfirm) {
-      openModal(`<h3 class="font-sans tracking-tight text-lg font-bold">${esc(title)}</h3><p class="text-xs mt-2 leading-relaxed" style="color: var(--text-secondary);">${esc(message)}</p><div class="flex justify-end gap-2.5 mt-5"><button type="button" id="confirm-cancel-btn" class="press px-4 py-2.5 rounded-xl lux-subtle text-xs font-bold">Cancel</button><button type="button" id="confirm-ok-btn" class="press px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">${esc(confirmLabel || 'Delete')}</button></div>`);
+      openModal(`
+        <h3 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">${esc(title)}</h3>
+        <p class="text-xs mt-2 leading-relaxed" style="color: var(--text-secondary);">${esc(message)}</p>
+        <div class="flex justify-end gap-2.5 mt-5">
+          <button type="button" id="confirm-cancel-btn" class="press px-4 py-2.5 rounded-xl lux-subtle text-xs font-bold" style="color: var(--text-primary);">Cancel</button>
+          <button type="button" id="confirm-ok-btn" class="press px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold shadow-sm">${esc(confirmLabel || 'Delete')}</button>
+        </div>`);
       document.getElementById('confirm-cancel-btn').addEventListener('click', closeModal);
       document.getElementById('confirm-ok-btn').addEventListener('click', () => { closeModal(); onConfirm(); });
     }
 
-    function openDrawerShell() { document.getElementById('drawer-backdrop').classList.remove('hidden'); requestAnimationFrame(() => document.getElementById('drawer-panel').classList.remove('translate-x-full')); }
-    function closeDrawer() { ui.drawerType = null; ui.openProjectId = null; ui.openMemberId = null; document.getElementById('drawer-panel').classList.add('translate-x-full'); setTimeout(() => document.getElementById('drawer-backdrop').classList.add('hidden'), 240); }
+    function openDrawerShell() {
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+      requestAnimationFrame(() => document.getElementById('drawer-panel').classList.remove('translate-x-full'));
+    }
+    function closeDrawer() {
+      ui.drawerType = null; ui.openProjectId = null; ui.openMemberId = null;
+      document.getElementById('drawer-panel').classList.add('translate-x-full');
+      setTimeout(() => document.getElementById('drawer-backdrop').classList.add('hidden'), 240);
+    }
 
+    // =========================================================================
+    // Navigation & Shell Render
+    // =========================================================================
     function renderNav() {
       const pendingCount = state.projects.filter(isPendingProject).length;
       const bdayTodayCount = members.filter(m => getBirthdayInfo(m.birthday).isToday).length;
@@ -404,46 +644,76 @@
       if (!nav) return;
       nav.innerHTML = items.map(it => {
         const active = ui.activeTab === it.id;
-        return `<button type="button" data-nav="${it.id}" class="press shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap transition border ${active ? 'sapphire-grad text-white border-transparent shadow-sm' : 'border-transparent hover:bg-sapphire-50 dark:hover:bg-navy-800/80'}"><i data-lucide="${it.icon}" class="w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-sapphire-600 dark:text-sapphire-400'}"></i><span>${it.label}</span>${it.badge !== '' && it.badge !== 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none ${active ? 'bg-white/25 text-white' : it.gold ? 'gold-grad text-navy-950' : it.warn ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300' : 'bg-sapphire-50 text-sapphire-700 dark:bg-navy-800 dark:text-sapphire-400'}">${it.badge}</span>` : ''}</button>`;
+        return `
+          <button type="button" data-nav="${it.id}" class="press shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap transition border ${
+            active
+              ? 'sapphire-grad text-white border-transparent shadow-sm'
+              : 'border-transparent hover:bg-sapphire-50 dark:hover:bg-navy-800/80'
+          }" style="${active ? '' : 'color: var(--text-primary);'}">
+            <i data-lucide="${it.icon}" class="w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-sapphire-600 dark:text-sapphire-400'}"></i>
+            <span>${it.label}</span>
+            ${it.badge !== '' && it.badge !== 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none ${
+              active ? 'bg-white/25 text-white'
+              : it.gold ? 'gold-grad text-navy-950'
+              : it.warn ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
+              : 'bg-sapphire-50 text-sapphire-700 dark:bg-navy-800 dark:text-sapphire-400'
+            }">${it.badge}</span>` : ''}
+          </button>`;
       }).join('');
     }
 
     function render() {
       renderNav();
-      const subtitles = {
-        overview: `${state.settings.clubName} • ${state.settings.leoYear}`,
-        calendar: 'Projects, meetings, cutoffs & birthdays',
-        projects: `${state.projects.length} club project${state.projects.length === 1 ? '' : 's'}`,
-        reporting: `Monthly cutoff: ${state.settings.deadlineDay || 5}th of every month`,
-        meetings: 'General & board meeting records',
-        birthdays: 'Upcoming celebrations & calendar',
-        members: `${members.length} registered member${members.length === 1 ? '' : 's'}`,
-        settings: 'Appearance, unlock & data backup',
-      };
-      document.getElementById('page-subtitle').textContent = `${state.settings.clubName} • ${subtitles[ui.activeTab] || state.settings.leoYear}`;
+
+      const titles = {
+        overview: ['SJC Leo Hub', `${state.settings.clubName} • ${state.settings.leoYear}`],
+        calendar: ['Club Calendar', 'Projects, meetings, cutoffs & birthdays'],
+        projects: ['Projects', `${state.projects.length} club project${state.projects.length === 1 ? '' : 's'}`],
+        reporting: ['Pending & MyLEO', `Monthly cutoff: ${state.settings.deadlineDay || 5}th of every month`],
+        meetings: ['Meetings', 'General & board meeting records'],
+        birthdays: ['Members Birthdays', 'Upcoming celebrations & calendar'],
+        members: ['Member Details', `${members.length} registered member${members.length === 1 ? '' : 's'}`],
+        settings: ['Settings & Backup', 'Appearance, unlock & data backup'],
+      }[ui.activeTab] || ['SJC Leo Hub', ''];
+
+      document.getElementById('page-title').textContent = 'SJC Leo Hub';
+      document.getElementById('page-subtitle').textContent = `${state.settings.clubName} • ${titles[1] || state.settings.leoYear}`;
 
       const hdrBtn = document.getElementById('header-new-project-btn');
-      if (hdrBtn) { if (isAdmin()) { hdrBtn.classList.remove('hidden'); hdrBtn.classList.add('inline-flex'); } else { hdrBtn.classList.add('hidden'); hdrBtn.classList.remove('inline-flex'); } }
-      document.getElementById('role-pill').textContent = ui.role === 'secretary' ? 'Edit' : (ui.role === 'chair' ? 'Chair' : 'View');
+      if (hdrBtn) { if (canCreateProject()) { hdrBtn.classList.remove('hidden'); hdrBtn.classList.add('inline-flex'); } else { hdrBtn.classList.add('hidden'); hdrBtn.classList.remove('inline-flex'); } }
 
-      const banner = document.getElementById('role-banner'), bText = document.getElementById('role-banner-text');
+      const rolePill = document.getElementById('role-pill');
+      rolePill.textContent = ui.role === 'secretary' ? 'Admin' : (ui.role === 'chair' ? 'Chair' : 'View');
+
+      const banner = document.getElementById('role-banner');
+      const bText = document.getElementById('role-banner-text');
       if (ui.role === 'chair') {
-        const p = state.projects.find(x => x.id === ui.chairProjectId);
-        bText.textContent = p ? `Chairperson Mode — Editing "${p.title}"` : 'Chairperson Mode';
+        bText.textContent = 'Chairperson Mode — Full access to create, edit & manage projects.';
         banner.classList.remove('hidden');
       } else if (ui.role === 'viewer') {
-        bText.textContent = 'Read-Only View — Open your Secretary link or unlock in Settings to edit.';
+        bText.textContent = 'Member View (Read-Only) — No account needed to browse. Unlock in Settings for Admin/Chair.';
         banner.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');
       }
 
-      const views = { overview: renderOverview, calendar: renderCalendar, projects: renderProjects, reporting: renderReporting, meetings: renderMeetings, birthdays: renderBirthdays, members: renderMembers, settings: renderSettings };
-      document.getElementById('main-content').innerHTML = (views[ui.activeTab] || renderOverview)();
+      const main = document.getElementById('main-content');
+      if (ui.activeTab === 'overview') main.innerHTML = renderOverview();
+      else if (ui.activeTab === 'calendar') main.innerHTML = renderCalendar();
+      else if (ui.activeTab === 'projects') main.innerHTML = renderProjects();
+      else if (ui.activeTab === 'reporting') main.innerHTML = renderReporting();
+      else if (ui.activeTab === 'meetings') main.innerHTML = renderMeetings();
+      else if (ui.activeTab === 'birthdays') main.innerHTML = renderBirthdays();
+      else if (ui.activeTab === 'members') main.innerHTML = renderMembers();
+      else if (ui.activeTab === 'settings') main.innerHTML = renderSettings();
+
       bindPageEvents();
       if (window.lucide) lucide.createIcons();
     }
 
+    // =========================================================================
+    // View: Overview (Photo-First with Project Names Overlaid!)
+    // =========================================================================
     function renderOverview() {
       const totalProjects = state.projects.filter(p => p.status !== 'Canceled').length;
       const pendingCount = state.projects.filter(isPendingProject).length;
@@ -451,87 +721,224 @@
       const totalPeople = state.projects.reduce((s, p) => s + getEffectivePeople(p), 0);
       const totalSpent = state.projects.reduce((s, p) => s + getEffectiveSpent(p), 0);
       const cutoff = getCutoffCountdown();
+
       const spotlight = state.projects.find(p => Array.isArray(p.photos) && p.photos.length > 0) || state.projects[0] || null;
       const bdayToday = members.filter(m => getBirthdayInfo(m.birthday).isToday);
-      const upcomingMeetings = [...state.meetings].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
 
       const spotlightHtml = spotlight ? `
         <button type="button" data-open-project="${esc(spotlight.id)}" class="press group relative w-full h-72 sm:h-96 rounded-3xl overflow-hidden text-left navy-grad shadow-xl block">
           ${spotlight.photos?.length ? imgTag(spotlight.photos[0], spotlight.title, 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500') : ''}
           <div class="absolute inset-0 photo-scrim"></div>
           <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full gold-grad text-navy-950 text-[10px] font-extrabold uppercase tracking-[0.12em] shadow"><i data-lucide="star" class="w-3 h-3"></i> Featured Project</span>
-            ${spotlight.photos?.length > 1 ? `<span class="text-[11px] font-semibold bg-navy-950/75 text-white px-2.5 py-1 rounded-full">${spotlight.photos.length} photos</span>` : ''}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full gold-grad text-navy-950 text-[10px] font-extrabold uppercase tracking-[0.12em] shadow">
+              <i data-lucide="star" class="w-3 h-3"></i> Featured Project
+            </span>
+            ${spotlight.photos?.length > 1 ? `<span class="text-[11px] font-semibold bg-navy-950/75 text-white px-2.5 py-1 rounded-full backdrop-blur-sm">${spotlight.photos.length} photos</span>` : ''}
           </div>
           <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7">
             <h2 class="font-sans tracking-tight text-2xl sm:text-4xl font-bold text-white leading-tight drop-shadow">${esc(spotlight.title)}</h2>
             <div class="flex flex-wrap items-center gap-2 mt-3">
-              ${avenueBadge(spotlight.avenue, true)}
-              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-navy-950/75 text-blue-100 border border-white/15">${esc(getStatusMeta(spotlight.status).label)}</span>
+              ${avenueBadge(spotlight.avenue, 'glass')}
+              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-navy-950/75 text-blue-100 border border-white/15 backdrop-blur-sm">${esc(getStatusMeta(spotlight.status).label)}</span>
               ${spotlight.chairperson ? `<span class="text-[11px] font-medium text-blue-100/90 ml-1">Chair: ${esc(spotlight.chairperson)}</span>` : ''}
             </div>
           </div>
-        </button>` : '';
+        </button>` : `
+        <div class="lux-card rounded-3xl p-10 text-center">
+          <div class="font-sans tracking-tight text-xl font-bold" style="color: var(--text-primary);">No projects yet</div>
+          <p class="text-xs mt-1.5" style="color: var(--text-secondary);">Projects synced from your Google Sheet will appear here with their photos and titles.</p>
+        </div>`;
 
       const galleryHtml = state.projects.length ? `
         <div class="space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="font-sans tracking-tight text-lg sm:text-xl font-bold">All Projects Gallery</h3>
+            <h3 class="font-sans tracking-tight text-lg sm:text-xl font-bold" style="color: var(--text-primary);">All Projects Gallery</h3>
             <button type="button" data-nav="projects" class="text-xs font-bold text-sapphire-600 dark:text-sapphire-400 hover:underline">View all →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             ${state.projects.map(p => {
               const hasPhoto = Array.isArray(p.photos) && p.photos.length > 0;
-              return `<button type="button" data-open-project="${esc(p.id)}" class="press group relative h-52 rounded-2xl overflow-hidden text-left navy-grad shadow-md block">
-                ${hasPhoto ? imgTag(p.photos[0], p.title, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500') : ''}
-                <div class="absolute inset-0 photo-scrim"></div>
-                <div class="absolute bottom-4 left-4 right-4">
-                  <div class="font-sans tracking-tight text-lg font-bold text-white leading-snug drop-shadow line-clamp-2">${esc(p.title)}</div>
-                  <div class="flex items-center gap-2 mt-2">${avenueBadge(p.avenue, true)}<span class="text-[10px] font-semibold text-gold-400">${esc(getStatusMeta(p.status).label)}</span></div>
-                </div>
-              </button>`;
+              return `
+                <button type="button" data-open-project="${esc(p.id)}" class="press group relative h-52 rounded-2xl overflow-hidden text-left navy-grad shadow-md block">
+                  ${hasPhoto ? imgTag(p.photos[0], p.title, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500') : ''}
+                  <div class="absolute inset-0 photo-scrim"></div>
+                  ${!hasPhoto ? `<div class="absolute inset-0 flex items-center justify-center opacity-20 text-white"><i data-lucide="image" class="w-10 h-10"></i></div>` : ''}
+                  <div class="absolute bottom-4 left-4 right-4">
+                    <div class="font-sans tracking-tight text-lg font-bold text-white leading-snug drop-shadow line-clamp-2">${esc(p.title)}</div>
+                    <div class="flex items-center gap-2 mt-2">
+                      ${avenueBadge(p.avenue, 'glass', 'text-[10px] px-2 py-0.5')}
+                      <span class="text-[10px] font-semibold text-gold-400">${esc(getStatusMeta(p.status).label)}</span>
+                    </div>
+                  </div>
+                </button>`;
             }).join('')}
           </div>
         </div>` : '';
 
+      const bdayBanner = bdayToday.length ? `
+        <button type="button" data-nav="birthdays" class="press w-full text-left navy-grad rounded-2xl p-5 flex items-center justify-between gap-4 shadow-lg border border-gold-500/40">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-11 h-11 rounded-2xl gold-grad text-navy-950 flex items-center justify-center shrink-0"><i data-lucide="cake" class="w-5 h-5"></i></div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-gold-400">Birthday Today</div>
+              <div class="font-sans tracking-tight text-lg font-bold text-white truncate">${bdayToday.map(m => esc(m.fullName)).join(' & ')}</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-gold-400 shrink-0">Wish →</span>
+        </button>` : '';
+
+      const upcomingMeetings = [...state.meetings].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
+
       return `
         <div class="space-y-7">
-          ${bdayToday.length ? `<button type="button" data-nav="birthdays" class="press w-full text-left navy-grad rounded-2xl p-5 flex items-center justify-between gap-4 shadow-lg border border-gold-500/40"><div class="flex items-center gap-4 min-w-0"><div class="w-11 h-11 rounded-2xl gold-grad text-navy-950 flex items-center justify-center shrink-0"><i data-lucide="cake" class="w-5 h-5"></i></div><div class="min-w-0"><div class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-gold-400">Birthday Today</div><div class="font-sans tracking-tight text-lg font-bold text-white truncate">${bdayToday.map(m => esc(m.fullName)).join(' & ')}</div></div></div><span class="text-xs font-bold text-gold-400 shrink-0">Wish →</span></button>` : ''}
+          ${bdayBanner}
+
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            <div class="lux-card rounded-2xl p-4 sm:p-5"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Active Projects</div><div class="text-2xl sm:text-3xl font-extrabold tabular mt-1 text-sapphire-600 dark:text-sapphire-400">${totalProjects}</div></div>
-            <div class="lux-card rounded-2xl p-4 sm:p-5"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Pending Queue</div><div class="text-2xl sm:text-3xl font-extrabold tabular mt-1 ${pendingCount > 0 ? 'text-amber-600 dark:text-amber-400' : ''}">${pendingCount}</div></div>
-            <div class="lux-card rounded-2xl p-4 sm:p-5"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">People Served</div><div class="text-2xl sm:text-3xl font-extrabold tabular mt-1">${totalPeople.toLocaleString()}</div></div>
-            <div class="lux-card rounded-2xl p-4 sm:p-5"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Total Spent</div><div class="text-xl sm:text-2xl font-extrabold tabular mt-1.5">${fmtMoney(totalSpent)}</div></div>
+            <div class="lux-card rounded-2xl p-4 sm:p-5">
+              <div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Active Projects</div>
+              <div class="text-2xl sm:text-3xl font-extrabold tabular mt-1 text-sapphire-600 dark:text-sapphire-400">${totalProjects}</div>
+            </div>
+            <div class="lux-card rounded-2xl p-4 sm:p-5">
+              <div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Pending Queue</div>
+              <div class="text-2xl sm:text-3xl font-extrabold tabular mt-1 ${pendingCount > 0 ? 'text-amber-600 dark:text-amber-400' : ''}" style="${pendingCount === 0 ? 'color: var(--text-primary);' : ''}">${pendingCount}</div>
+            </div>
+            <div class="lux-card rounded-2xl p-4 sm:p-5">
+              <div class="text-[11px] font-semibold" style="color: var(--text-secondary);">People Served</div>
+              <div class="text-2xl sm:text-3xl font-extrabold tabular mt-1" style="color: var(--text-primary);">${totalPeople.toLocaleString()}</div>
+            </div>
+            <div class="lux-card rounded-2xl p-4 sm:p-5">
+              <div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Total Spent</div>
+              <div class="text-xl sm:text-2xl font-extrabold tabular mt-1.5" style="color: var(--text-primary);">${fmtMoney(totalSpent)}</div>
+            </div>
           </div>
+
           ${spotlightHtml}
           ${galleryHtml}
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="lux-card rounded-2xl p-5 flex items-center justify-between gap-4"><div><div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Next Reporting Cutoff</div><div class="font-sans tracking-tight text-xl font-bold mt-1">${cutoff.label}</div><div class="text-xs mt-0.5" style="color: var(--text-secondary);">${cutoff.days === 0 ? 'Due today' : `${cutoff.days} day${cutoff.days === 1 ? '' : 's'} remaining`} • ${totalHours} volunteer hrs</div></div><button type="button" data-nav="reporting" class="press px-4 py-2.5 rounded-xl text-xs font-bold sapphire-grad text-white shadow-sm shrink-0">Open Queue</button></div>
-            <div class="lux-card rounded-2xl p-5"><div class="flex items-center justify-between mb-3"><div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Recent Meetings</div><button type="button" data-nav="meetings" class="text-xs font-bold text-sapphire-600 dark:text-sapphire-400 hover:underline">All</button></div>${upcomingMeetings.length === 0 ? `<div class="text-xs" style="color: var(--text-secondary);">No meetings logged yet.</div>` : `<div class="space-y-2">${upcomingMeetings.map(m => `<div class="flex items-center justify-between text-xs gap-2"><span class="font-semibold truncate">${esc(m.title)}</span><span class="shrink-0 tabular" style="color: var(--text-secondary);">${fmtDate(m.date)}</span></div>`).join('')}</div>`}</div>
+            <div class="lux-card rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Next Reporting Cutoff</div>
+                <div class="font-sans tracking-tight text-xl font-bold mt-1" style="color: var(--text-primary);">${cutoff.label}</div>
+                <div class="text-xs mt-0.5" style="color: var(--text-secondary);">${cutoff.days === 0 ? 'Due today' : `${cutoff.days} day${cutoff.days === 1 ? '' : 's'} remaining`} • ${totalHours} volunteer hrs</div>
+              </div>
+              <button type="button" data-nav="reporting" class="press px-4 py-2.5 rounded-xl text-xs font-bold sapphire-grad text-white shadow-sm shrink-0">Open Queue</button>
+            </div>
+            <div class="lux-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Recent Meetings</div>
+                <button type="button" data-nav="meetings" class="text-xs font-bold text-sapphire-600 dark:text-sapphire-400 hover:underline">All</button>
+              </div>
+              ${upcomingMeetings.length === 0
+                ? `<div class="text-xs" style="color: var(--text-secondary);">No meetings logged yet.</div>`
+                : `<div class="space-y-2">${upcomingMeetings.map(m => `
+                    <div class="flex items-center justify-between text-xs gap-2">
+                      <span class="font-semibold truncate" style="color: var(--text-primary);">${esc(m.title)}</span>
+                      <span class="shrink-0 tabular" style="color: var(--text-secondary);">${fmtDate(m.date)}</span>
+                    </div>`).join('')}</div>`}
+            </div>
           </div>
         </div>`;
     }
 
+    // =========================================================================
+    // View: Unified Club Calendar (Projects, Meetings, Cutoffs, Birthdays)
+    // =========================================================================
     function getCalendarEvents(year, month) {
-      const events = [], prefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
-      state.projects.forEach(p => { if (p.targetDate?.startsWith(prefix)) events.push({ day: parseInt(p.targetDate.slice(8, 10), 10), type: 'project', title: p.title, meta: `${p.avenue} • ${getStatusMeta(p.status).label}`, id: p.id, dotCls: 'bg-sapphire-600 dark:bg-sapphire-400', badgeCls: 'bg-sapphire-50 text-sapphire-700 dark:bg-sapphire-600/20 dark:text-sapphire-400', label: 'Project' }); });
-      state.meetings.forEach(m => { if (m.date?.startsWith(prefix)) events.push({ day: parseInt(m.date.slice(8, 10), 10), type: 'meeting', title: m.title, meta: `${m.type || 'Meeting'} • ${num(m.leosAttended)} Leos`, id: m.id, dotCls: 'bg-emerald-500', badgeCls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300', label: 'Meeting' }); });
-      events.push({ day: Math.min(28, Math.max(1, num(state.settings.deadlineDay) || 5)), type: 'cutoff', title: 'MyLEO Reporting Cutoff', meta: 'Monthly submission deadline', id: 'cutoff', dotCls: 'bg-amber-500', badgeCls: 'bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300', label: 'Deadline' });
-      members.forEach(m => { const bi = getBirthdayInfo(m.birthday); if (bi.valid && bi.month === month) events.push({ day: bi.day, type: 'birthday', title: `${m.fullName}'s Birthday`, meta: m.role || 'Member', id: m.id, dotCls: 'bg-gold-500', badgeCls: 'gold-grad text-navy-950', label: 'Birthday' }); });
+      const events = [];
+      const pad = n => String(n).padStart(2, '0');
+      const monthPrefix = `${year}-${pad(month + 1)}-`;
+
+      state.projects.forEach(p => {
+        if (!p.targetDate || !p.targetDate.startsWith(monthPrefix)) return;
+        events.push({
+          day: parseInt(p.targetDate.slice(8, 10), 10),
+          type: 'project',
+          title: p.title,
+          meta: `${p.avenue} • ${getStatusMeta(p.status).label}`,
+          id: p.id,
+          dotCls: 'bg-sapphire-600 dark:bg-sapphire-400',
+          badgeCls: (AVENUE_META[p.avenue]?.badge) || 'bg-sapphire-50 text-sapphire-700 dark:bg-sapphire-600/20 dark:text-sapphire-400',
+          icon: AVENUE_META[p.avenue]?.icon || 'folder-kanban',
+          label: p.avenue || 'Project',
+        });
+      });
+
+      state.meetings.forEach(m => {
+        if (!m.date || !m.date.startsWith(monthPrefix)) return;
+        events.push({
+          day: parseInt(m.date.slice(8, 10), 10),
+          type: 'meeting',
+          title: m.title,
+          meta: `${m.type || 'Meeting'} • ${num(m.leosAttended)} Leos`,
+          id: m.id,
+          dotCls: 'bg-emerald-500',
+          badgeCls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
+          label: 'Meeting',
+        });
+      });
+
+      const cutoffDay = Math.min(28, Math.max(1, num(state.settings.deadlineDay) || 5));
+      events.push({
+        day: cutoffDay,
+        type: 'cutoff',
+        title: 'MyLEO Reporting Cutoff',
+        meta: 'Monthly submission deadline',
+        id: 'cutoff',
+        dotCls: 'bg-amber-500',
+        badgeCls: 'bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
+        label: 'Deadline',
+      });
+
+      members.forEach(m => {
+        const bi = getBirthdayInfo(m.birthday);
+        if (!bi.valid || bi.month !== month) return;
+        events.push({
+          day: bi.day,
+          type: 'birthday',
+          title: `${m.fullName}'s Birthday`,
+          meta: m.role || 'Member',
+          id: m.id,
+          dotCls: 'bg-gold-500',
+          badgeCls: 'gold-grad text-navy-950',
+          label: 'Birthday',
+        });
+      });
+
       return events.sort((a, b) => a.day - b.day);
     }
 
     function renderCalendar() {
-      const y = ui.calYear, mo = ui.calMonth, firstDay = new Date(y, mo, 1).getDay(), daysInMonth = new Date(y, mo + 1, 0).getDate();
-      const events = getCalendarEvents(y, mo), byDay = {};
+      const y = ui.calYear;
+      const mo = ui.calMonth;
+      const firstDay = new Date(y, mo, 1).getDay();
+      const daysInMonth = new Date(y, mo + 1, 0).getDate();
+      const events = getCalendarEvents(y, mo);
+
+      const byDay = {};
       events.forEach(ev => { (byDay[ev.day] = byDay[ev.day] || []).push(ev); });
-      const now = new Date(), cells = [];
+
+      const now = new Date();
+      const cells = [];
       for (let i = 0; i < firstDay; i++) cells.push('<div></div>');
       for (let d = 1; d <= daysInMonth; d++) {
-        const dayEvents = byDay[d] || [], sel = ui.calSelectedDay === d, isToday = now.getFullYear() === y && now.getMonth() === mo && now.getDate() === d;
+        const dayEvents = byDay[d] || [];
+        const sel = ui.calSelectedDay === d;
+        const isToday = now.getFullYear() === y && now.getMonth() === mo && now.getDate() === d;
         const dotColors = [...new Set(dayEvents.map(e => e.dotCls))].slice(0, 4);
-        cells.push(`<button type="button" data-club-cal-day="${d}" class="press min-h-[54px] sm:min-h-[64px] rounded-xl flex flex-col items-center justify-center gap-1.5 border text-xs font-semibold tabular transition ${sel ? 'sapphire-grad text-white border-transparent shadow-md' : dayEvents.length ? 'bg-sapphire-50/70 dark:bg-navy-800/90 border-sapphire-200/70 dark:border-sapphire-500/30' : isToday ? 'border-gold-500' : 'border-transparent hover:bg-sapphire-50/50 dark:hover:bg-navy-800/40'}"><span>${d}</span>${dotColors.length ? `<span class="flex items-center gap-1">${dotColors.map(c => `<span class="w-1.5 h-1.5 rounded-full ${sel ? 'bg-white' : c}"></span>`).join('')}</span>` : ''}</button>`);
+
+        cells.push(`
+          <button type="button" data-club-cal-day="${d}" class="press min-h-[54px] sm:min-h-[64px] rounded-xl flex flex-col items-center justify-center gap-1.5 border text-xs font-semibold tabular transition ${
+            sel ? 'sapphire-grad text-white border-transparent shadow-md'
+            : dayEvents.length ? 'bg-sapphire-50/70 dark:bg-navy-800/90 border-sapphire-200/70 dark:border-sapphire-500/30'
+            : isToday ? 'border-gold-500'
+            : 'border-transparent hover:bg-sapphire-50/50 dark:hover:bg-navy-800/40'
+          }" style="${sel ? '' : 'color: var(--text-primary);'}">
+            <span>${d}</span>
+            ${dotColors.length ? `<span class="flex items-center gap-1">${dotColors.map(c => `<span class="w-1.5 h-1.5 rounded-full ${sel ? 'bg-white' : c}"></span>`).join('')}</span>` : ''}
+          </button>`);
       }
+
       const shown = ui.calSelectedDay ? (byDay[ui.calSelectedDay] || []) : events;
 
       return `
@@ -542,149 +949,536 @@
             <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>MyLEO Cutoff</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-500"></span>Birthdays</span>
           </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div class="lux-card rounded-2xl p-5 lg:col-span-2 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <button type="button" id="cal-prev-month" class="press p-2.5 rounded-xl lux-subtle" aria-label="Previous month"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-                <div class="text-center"><h2 class="font-sans tracking-tight text-lg font-bold">${MONTH_NAMES[mo]} ${y}</h2>${ui.calSelectedDay ? `<button type="button" id="cal-clear-day" class="text-[11px] font-bold text-sapphire-600 dark:text-sapphire-400 hover:underline">Show full month</button>` : ''}</div>
+                <div class="text-center">
+                  <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">${MONTH_NAMES[mo]} ${y}</h2>
+                  ${ui.calSelectedDay ? `<button type="button" id="cal-clear-day" class="text-[11px] font-bold text-sapphire-600 dark:text-sapphire-400 hover:underline">Show full month</button>` : ''}
+                </div>
                 <button type="button" id="cal-next-month" class="press p-2.5 rounded-xl lux-subtle" aria-label="Next month"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
               </div>
-              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase opacity-55"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase opacity-55">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
               <div class="grid grid-cols-7 gap-1.5">${cells.join('')}</div>
             </div>
+
             <div class="lux-card rounded-2xl p-5 space-y-3.5 h-fit">
-              <div class="flex items-center justify-between"><h3 class="font-sans tracking-tight text-base font-bold">${ui.calSelectedDay ? `${ui.calSelectedDay} ${MONTH_SHORT[mo]}` : `${MONTH_SHORT[mo]} Schedule`}</h3><span class="text-[11px] font-bold tabular" style="color: var(--text-secondary);">${shown.length} item${shown.length === 1 ? '' : 's'}</span></div>
-              ${shown.length === 0 ? `<div class="text-xs py-6 text-center" style="color: var(--text-secondary);">Nothing scheduled ${ui.calSelectedDay ? 'on this day' : 'this month'}.</div>` : `<div class="space-y-2.5">${shown.map(ev => {
-                const attr = ev.type === 'project' ? `data-open-project="${esc(ev.id)}"` : ev.type === 'birthday' ? `data-open-member="${esc(ev.id)}"` : ev.type === 'cutoff' ? `data-nav="reporting"` : `data-nav="meetings"`;
-                return `<button type="button" ${attr} class="press w-full lux-subtle rounded-xl p-3.5 text-left flex items-start justify-between gap-3"><div class="min-w-0"><div class="text-xs font-bold truncate">${esc(ev.title)}</div><div class="text-[11px] mt-0.5 truncate" style="color: var(--text-secondary);">${ev.day} ${MONTH_SHORT[mo]} • ${esc(ev.meta)}</div></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${ev.badgeCls}">${ev.label}</span></button>`;
-              }).join('')}</div>`}
+              <div class="flex items-center justify-between">
+                <h3 class="font-sans tracking-tight text-base font-bold" style="color: var(--text-primary);">
+                  ${ui.calSelectedDay ? `${ui.calSelectedDay} ${MONTH_SHORT[mo]}` : `${MONTH_SHORT[mo]} Schedule`}
+                </h3>
+                <span class="text-[11px] font-bold tabular" style="color: var(--text-secondary);">${shown.length} item${shown.length === 1 ? '' : 's'}</span>
+              </div>
+
+              ${shown.length === 0
+                ? `<div class="text-xs py-6 text-center" style="color: var(--text-secondary);">Nothing scheduled ${ui.calSelectedDay ? 'on this day' : 'this month'}.</div>`
+                : `<div class="space-y-2.5">${shown.map(ev => {
+                    const attr = ev.type === 'project' ? `data-open-project="${esc(ev.id)}"`
+                      : ev.type === 'birthday' ? `data-open-member="${esc(ev.id)}"`
+                      : ev.type === 'cutoff' ? `data-nav="reporting"`
+                      : `data-nav="meetings"`;
+                    return `
+                      <button type="button" ${attr} class="press w-full lux-subtle rounded-xl p-3.5 text-left flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold truncate" style="color: var(--text-primary);">${esc(ev.title)}</div>
+                          <div class="text-[11px] mt-0.5 truncate" style="color: var(--text-secondary);">${ev.day} ${MONTH_SHORT[mo]} • ${esc(ev.meta)}</div>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${ev.badgeCls}">${ev.icon ? `<i data-lucide="${ev.icon}" class="w-3 h-3 shrink-0"></i>` : ''}${esc(ev.label)}</span>
+                      </button>`;
+                  }).join('')}</div>`}
             </div>
           </div>
         </div>`;
     }
 
+    // =========================================================================
+    // View: Projects
+    // =========================================================================
     function renderProjects() {
       const q = ui.projectSearch.trim().toLowerCase();
-      let list = state.projects.filter(p => (ui.projectStatusFilter === 'All' || p.status === ui.projectStatusFilter) && (ui.projectAvenueFilter === 'All' || p.avenue === ui.projectAvenueFilter) && (!q || `${p.title} ${p.avenue} ${p.chairperson}`.toLowerCase().includes(q)));
+      let list = state.projects.filter(p => {
+        if (ui.projectStatusFilter !== 'All' && p.status !== ui.projectStatusFilter) return false;
+        if (ui.projectAvenueFilter !== 'All' && p.avenue !== ui.projectAvenueFilter) return false;
+        if (q && !`${p.title} ${p.avenue} ${p.chairperson}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
       if (ui.role === 'chair') list = [...list].sort((a, b) => (b.id === ui.chairProjectId ? 1 : 0) - (a.id === ui.chairProjectId ? 1 : 0));
 
       return `
         <div class="space-y-5">
           <div class="lux-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
-            <div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"></i><input id="project-search-input" type="search" value="${esc(ui.projectSearch)}" placeholder="Search projects or chairpersons…" class="lux-input w-full pl-10 pr-3 py-2.5 rounded-xl text-xs" /></div>
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"></i>
+              <input id="project-search-input" type="search" value="${esc(ui.projectSearch)}" placeholder="Search projects or chairpersons…" class="lux-input w-full pl-10 pr-3 py-2.5 rounded-xl text-xs" />
+            </div>
             <div class="flex gap-2.5">
-              <select id="project-status-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium"><option value="All">All Statuses</option>${STATUS_LIST.map(s => `<option value="${esc(s)}" ${ui.projectStatusFilter === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
-              <select id="project-avenue-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium"><option value="All">All Avenues</option>${AVENUES.map(a => `<option value="${esc(a)}" ${ui.projectAvenueFilter === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
+              <select id="project-status-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium">
+                <option value="All">All Statuses</option>
+                ${STATUS_LIST.map(s => `<option value="${esc(s)}" ${ui.projectStatusFilter === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+              </select>
+              <select id="project-avenue-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium">
+                <option value="All">All Avenues</option>
+                ${AVENUES.map(a => `<option value="${esc(a)}" ${ui.projectAvenueFilter === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+              </select>
             </div>
           </div>
-          ${list.length === 0 ? `<div class="lux-card rounded-2xl p-12 text-center text-sm" style="color: var(--text-secondary);">No matching projects found.</div>` : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${list.map(p => {
-            const pct = getCompletionPct(p), editable = canEditProject(p), hasPhoto = Array.isArray(p.photos) && p.photos.length > 0;
-            return `<article class="lux-card lux-card-hover rounded-2xl overflow-hidden flex flex-col">
-              <button type="button" data-open-project="${esc(p.id)}" class="relative h-48 w-full navy-grad overflow-hidden text-left block">
-                ${hasPhoto ? imgTag(p.photos[0], p.title, 'w-full h-full object-cover') : ''}
-                <div class="absolute inset-0 photo-scrim"></div>
-                <div class="absolute bottom-3.5 left-4 right-4"><div class="font-sans tracking-tight text-lg font-bold text-white leading-snug drop-shadow line-clamp-2">${esc(p.title)}</div><div class="mt-1.5">${avenueBadge(p.avenue, true)}</div></div>
-              </button>
-              <div class="p-4 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2.5">
-                  <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${getStatusMeta(p.status).pill}">${esc(getStatusMeta(p.status).label)}</span><span class="text-[11px] font-bold tabular" style="color: var(--text-secondary);">${pct}% complete</span></div>
-                  <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);"><div class="h-full rounded-full ${pct === 100 ? 'bg-emerald-500' : 'sapphire-grad'}" style="width:${pct}%"></div></div>
-                  <div class="text-xs flex items-center justify-between" style="color: var(--text-secondary);"><span class="truncate">${esc(p.chairperson || 'No chair set')}</span><span class="shrink-0 tabular">${fmtDate(p.targetDate)}</span></div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-open-project="${esc(p.id)}" class="press flex-1 py-2.5 rounded-xl text-xs font-bold ${editable ? 'sapphire-grad text-white shadow-sm' : 'lux-subtle'}">${editable ? 'Open / Edit' : 'View Project'}</button>
-                  ${isAdmin() ? `<button type="button" data-duplicate-project="${esc(p.id)}" title="Duplicate" class="press p-2.5 rounded-xl lux-subtle" style="color: var(--text-secondary);"><i data-lucide="copy" class="w-4 h-4"></i></button><button type="button" data-share-chair="${esc(p.id)}" title="Share Chair link" class="press p-2.5 rounded-xl lux-subtle" style="color: var(--text-secondary);"><i data-lucide="link-2" class="w-4 h-4"></i></button>` : ''}
-                </div>
-              </div>
-            </article>`;
-          }).join('')}</div>`}
+
+          ${list.length === 0
+            ? `<div class="lux-card rounded-2xl p-12 text-center text-sm" style="color: var(--text-secondary);">No matching projects found.</div>`
+            : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${list.map(p => {
+                  const pct = getCompletionPct(p);
+                  const editable = canEditProject(p);
+                  const hasPhoto = Array.isArray(p.photos) && p.photos.length > 0;
+                  return `
+                    <article class="lux-card lux-card-hover rounded-2xl overflow-hidden flex flex-col">
+                      <button type="button" data-open-project="${esc(p.id)}" class="relative h-48 w-full navy-grad overflow-hidden text-left block">
+                        ${hasPhoto ? imgTag(p.photos[0], p.title, 'w-full h-full object-cover') : ''}
+                        <div class="absolute inset-0 photo-scrim"></div>
+                        <div class="absolute bottom-3.5 left-4 right-4">
+                          <div class="font-sans tracking-tight text-lg font-bold text-white leading-snug drop-shadow line-clamp-2">${esc(p.title)}</div>
+                          <div class="mt-2">${avenueBadge(p.avenue, 'glass', 'text-[10px] px-2 py-0.5')}</div>
+                        </div>
+                        ${hasPhoto && p.photos.length > 1 ? `<span class="absolute top-3 right-3 text-[10px] font-bold bg-navy-950/75 text-white px-2.5 py-1 rounded-full">+${p.photos.length - 1}</span>` : ''}
+                      </button>
+                      <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${getStatusMeta(p.status).pill}">${esc(getStatusMeta(p.status).label)}</span>
+                            <span class="text-[11px] font-bold tabular" style="color: var(--text-secondary);">${pct}% complete</span>
+                          </div>
+                          <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
+                            <div class="h-full rounded-full ${pct === 100 ? 'bg-emerald-500' : 'sapphire-grad'}" style="width:${pct}%"></div>
+                          </div>
+                          <div class="text-xs flex items-center justify-between" style="color: var(--text-secondary);">
+                            <span class="truncate">${esc(p.chairperson || 'No chair set')}</span>
+                            <span class="shrink-0 tabular">${fmtDate(p.targetDate)}</span>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <button type="button" data-open-project="${esc(p.id)}" class="press flex-1 py-2.5 rounded-xl text-xs font-bold ${editable ? 'sapphire-grad text-white shadow-sm' : 'lux-subtle'}" style="${editable ? '' : 'color: var(--text-primary);'}">
+                            ${editable ? 'Open / Edit' : 'View Project'}
+                          </button>
+                          ${canCreateProject() ? `
+                            <button type="button" data-duplicate-project="${esc(p.id)}" title="Duplicate" class="press p-2.5 rounded-xl lux-subtle" style="color: var(--text-secondary);"><i data-lucide="copy" class="w-4 h-4"></i></button>` : ''}
+                          ${isAdmin() ? `
+                            <button type="button" data-share-chair="${esc(p.id)}" title="Share Chair link" class="press p-2.5 rounded-xl lux-subtle" style="color: var(--text-secondary);"><i data-lucide="link-2" class="w-4 h-4"></i></button>` : ''}
+                        </div>
+                      </div>
+                    </article>`;
+                }).join('')}
+              </div>`}
         </div>`;
     }
 
+    // =========================================================================
+    // View: Pending & MyLEO Queue
+    // =========================================================================
     function renderReporting() {
       const pending = state.projects.filter(isPendingProject);
       const list = ui.reportingFilter === 'All' ? pending : pending.filter(p => p.status === ui.reportingFilter);
+
       return `
         <div class="space-y-5">
-          <div class="flex flex-wrap gap-2">${['All', 'Planned', 'In Progress', 'Needs Details', 'Ready to Submit'].map(f => `<button type="button" data-rep-filter="${esc(f)}" class="press px-3.5 py-2 rounded-xl text-xs font-semibold transition ${ui.reportingFilter === f ? 'sapphire-grad text-white shadow-sm' : 'lux-card'}">${esc(f)}</button>`).join('')}</div>
-          ${list.length === 0 ? `<div class="lux-card rounded-2xl p-12 text-center text-sm" style="color: var(--text-secondary);">All caught up — no pending projects in this view.</div>` : `<div class="space-y-3.5">${list.map(p => {
-            const missing = getMissingFields(p);
-            return `<div class="lux-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex items-center gap-4 min-w-0">
-                ${p.photos?.length ? `<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 navy-grad">${imgTag(p.photos[0], p.title, 'w-full h-full object-cover')}</div>` : `<div class="w-16 h-16 rounded-xl shrink-0 navy-grad text-gold-400 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6"></i></div>`}
-                <div class="min-w-0">
-                  <div class="font-sans tracking-tight text-base font-bold truncate">${esc(p.title)}</div>
-                  <div class="flex flex-wrap items-center gap-2 text-xs mt-1" style="color: var(--text-secondary);">${avenueBadge(p.avenue)}<span>${fmtDate(p.targetDate)} • ${esc(getStatusMeta(p.status).label)}</span></div>
-                  <div class="text-[11px] font-semibold mt-1 ${missing.length ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}">${missing.length ? `Missing: ${missing.join(', ')}` : 'Ready for MyLEO ✓'}</div>
-                </div>
-              </div>
-              <div class="flex flex-wrap gap-2 shrink-0">
-                <button type="button" data-open-project="${esc(p.id)}" data-open-tab="myleo" class="press px-3.5 py-2 rounded-xl text-xs font-semibold lux-subtle">Copy Blocks</button>
-                ${isAdmin() && missing.length ? `<button type="button" data-copy-nudge="${esc(p.id)}" class="press px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">WhatsApp Nudge</button>` : ''}
-                ${isAdmin() ? `<button type="button" data-mark-reported="${esc(p.id)}" class="press px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">Mark Reported</button>` : ''}
-              </div>
-            </div>`;
-          }).join('')}</div>`}
+          <div class="flex flex-wrap gap-2">
+            ${['All', 'Planned', 'In Progress', 'Needs Details', 'Ready to Submit'].map(f => `
+              <button type="button" data-rep-filter="${esc(f)}" class="press px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+                ui.reportingFilter === f ? 'sapphire-grad text-white shadow-sm' : 'lux-card'
+              }" style="${ui.reportingFilter === f ? '' : 'color: var(--text-primary);'}">${esc(f)}</button>`).join('')}
+          </div>
+
+          ${list.length === 0
+            ? `<div class="lux-card rounded-2xl p-12 text-center text-sm" style="color: var(--text-secondary);">All caught up — no pending projects in this view.</div>`
+            : `<div class="space-y-3.5">
+                ${list.map(p => {
+                  const missing = getMissingFields(p);
+                  return `
+                    <div class="lux-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div class="flex items-center gap-4 min-w-0">
+                        ${p.photos?.length
+                          ? `<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 navy-grad">${imgTag(p.photos[0], p.title, 'w-full h-full object-cover')}</div>`
+                          : `<div class="w-16 h-16 rounded-xl shrink-0 navy-grad text-gold-400 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6"></i></div>`}
+                        <div class="min-w-0">
+                          <div class="font-sans tracking-tight text-base font-bold truncate" style="color: var(--text-primary);">${esc(p.title)}</div>
+                          <div class="flex flex-wrap items-center gap-1.5 text-xs mt-1" style="color: var(--text-secondary);">${avenueBadge(p.avenue, 'solid', 'text-[10px] px-2 py-0.5')}<span>• ${fmtDate(p.targetDate)} • ${esc(getStatusMeta(p.status).label)}</span></div>
+                          ${missing.length
+                            ? `<div class="text-[11px] font-semibold text-amber-700 dark:text-amber-400 mt-1">Missing: ${missing.join(', ')}</div>`
+                            : `<div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">Ready for MyLEO ✓</div>`}
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap gap-2 shrink-0">
+                        <button type="button" data-open-project="${esc(p.id)}" data-open-tab="myleo" class="press px-3.5 py-2 rounded-xl text-xs font-semibold lux-subtle" style="color: var(--text-primary);">Copy Blocks</button>
+                        ${isAdmin() && missing.length ? `<button type="button" data-copy-nudge="${esc(p.id)}" class="press px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">WhatsApp Nudge</button>` : ''}
+                        ${isAdmin() ? `<button type="button" data-mark-reported="${esc(p.id)}" class="press px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">Mark Reported</button>` : ''}
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>`}
         </div>`;
     }
 
+    // =========================================================================
+    // View: Meetings
+    // =========================================================================
     function renderMeetings() {
       const sorted = [...state.meetings].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       const avgLeos = sorted.length ? Math.round(sorted.reduce((s, m) => s + num(m.leosAttended), 0) / sorted.length) : 0;
-      return `<div class="space-y-5"><div class="grid grid-cols-2 gap-4"><div class="lux-card rounded-2xl p-5"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Total Meetings</div><div class="text-2xl font-extrabold tabular mt-1">${sorted.length}</div></div><div class="lux-card rounded-2xl p-5"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Avg. Attendance</div><div class="text-2xl font-extrabold tabular mt-1 text-sapphire-600 dark:text-sapphire-400">${avgLeos}</div></div></div><div class="flex items-center justify-between"><h2 class="font-sans tracking-tight text-lg font-bold">Meeting Log</h2>${isAdmin() ? `<button type="button" id="new-meeting-btn" class="press inline-flex items-center gap-1.5 sapphire-grad text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md"><i data-lucide="plus" class="w-4 h-4"></i>Log Meeting</button>` : ''}</div>${sorted.length === 0 ? `<div class="lux-card rounded-2xl p-10 text-center text-sm" style="color: var(--text-secondary);">No meetings logged yet.</div>` : `<div class="space-y-3.5">${sorted.map(m => `<div class="lux-card rounded-2xl p-5 flex items-start justify-between gap-4"><div class="min-w-0"><div class="font-sans tracking-tight text-base font-bold">${esc(m.title)}</div><div class="text-xs mt-1" style="color: var(--text-secondary);">${fmtDate(m.date)} • ${esc(m.type || 'General')} • ${num(m.leosAttended)} Leos</div>${m.summary ? `<p class="text-xs mt-2 leading-relaxed" style="color: var(--text-secondary);">${esc(m.summary)}</p>` : ''}</div>${isAdmin() ? `<button type="button" data-delete-meeting="${esc(m.id)}" class="press p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10" aria-label="Delete meeting"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}</div>`).join('')}</div>`}</div>`;
+
+      return `
+        <div class="space-y-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="lux-card rounded-2xl p-5"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Total Meetings</div><div class="text-2xl font-extrabold tabular mt-1" style="color: var(--text-primary);">${sorted.length}</div></div>
+            <div class="lux-card rounded-2xl p-5"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Avg. Attendance</div><div class="text-2xl font-extrabold tabular mt-1 text-sapphire-600 dark:text-sapphire-400">${avgLeos}</div></div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">Meeting Log</h2>
+            ${isAdmin() ? `<button type="button" id="new-meeting-btn" class="press inline-flex items-center gap-1.5 sapphire-grad text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md"><i data-lucide="plus" class="w-4 h-4"></i>Log Meeting</button>` : ''}
+          </div>
+
+          ${sorted.length === 0
+            ? `<div class="lux-card rounded-2xl p-10 text-center text-sm" style="color: var(--text-secondary);">No meetings logged yet.</div>`
+            : `<div class="space-y-3.5">${sorted.map(m => `
+                <div class="lux-card rounded-2xl p-5 flex items-start justify-between gap-4">
+                  <div class="min-w-0">
+                    <div class="font-sans tracking-tight text-base font-bold" style="color: var(--text-primary);">${esc(m.title)}</div>
+                    <div class="text-xs mt-1" style="color: var(--text-secondary);">${fmtDate(m.date)} • ${esc(m.type || 'General')} • ${num(m.leosAttended)} Leos</div>
+                    ${m.summary ? `<p class="text-xs mt-2 leading-relaxed" style="color: var(--text-secondary);">${esc(m.summary)}</p>` : ''}
+                  </div>
+                  ${isAdmin() ? `<button type="button" data-delete-meeting="${esc(m.id)}" class="press p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10" aria-label="Delete meeting"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                </div>`).join('')}</div>`}
+        </div>`;
     }
 
+    // =========================================================================
+    // View: Members Birthdays
+    // =========================================================================
     function renderBirthdays() {
-      const enriched = members.map(m => ({ ...m, binfo: getBirthdayInfo(m.birthday) })).filter(m => m.binfo.valid).sort((a, b) => a.binfo.daysRemaining - b.binfo.daysRemaining);
+      const enriched = members
+        .map(m => ({ ...m, binfo: getBirthdayInfo(m.birthday) }))
+        .filter(m => m.binfo.valid)
+        .sort((a, b) => a.binfo.daysRemaining - b.binfo.daysRemaining);
       const todayList = enriched.filter(m => m.binfo.isToday);
+
+      const banner = todayList.length ? `
+        <div class="navy-grad rounded-3xl p-6 text-white shadow-xl border border-gold-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl gold-grad text-navy-950 flex items-center justify-center shrink-0"><i data-lucide="cake" class="w-6 h-6"></i></div>
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gold-400">Birthday Today</div>
+              <h2 class="font-sans tracking-tight text-2xl font-bold mt-0.5">${todayList.map(m => esc(m.fullName)).join(' & ')}</h2>
+            </div>
+          </div>
+          <button type="button" data-copy-bday="${esc(todayList[0].id)}" class="press px-4 py-2.5 rounded-xl gold-grad text-navy-950 text-xs font-extrabold shadow shrink-0">Copy Wish</button>
+        </div>` : '';
+
       let body = '';
       if (ui.bdayView === 'calendar') {
-        const y = ui.bdayCalYear, mo = ui.bdayCalMonth, firstDay = new Date(y, mo, 1).getDay(), daysInMonth = new Date(y, mo + 1, 0).getDate();
-        const monthList = enriched.filter(m => m.binfo.month === mo), byDay = {};
+        const y = ui.bdayCalYear, mo = ui.bdayCalMonth;
+        const firstDay = new Date(y, mo, 1).getDay();
+        const daysInMonth = new Date(y, mo + 1, 0).getDate();
+        const monthList = enriched.filter(m => m.binfo.month === mo);
+        const byDay = {};
         monthList.forEach(m => { (byDay[m.binfo.day] = byDay[m.binfo.day] || []).push(m); });
+        const now = new Date();
         const cells = [];
         for (let i = 0; i < firstDay; i++) cells.push('<div></div>');
         for (let d = 1; d <= daysInMonth; d++) {
-          const has = Boolean(byDay[d]), sel = ui.bdaySelectedDay === d;
-          cells.push(`<button type="button" data-cal-day="${d}" class="press h-12 rounded-xl flex flex-col items-center justify-center gap-1 border text-xs font-semibold tabular ${sel ? 'sapphire-grad text-white border-transparent shadow' : has ? 'bg-sapphire-50 dark:bg-navy-800 border-sapphire-200 dark:border-sapphire-500/40' : 'border-transparent hover:bg-sapphire-50/60 dark:hover:bg-navy-800/50'}"><span>${d}</span>${has ? `<span class="w-1.5 h-1.5 rounded-full ${sel ? 'bg-gold-400' : 'bg-sapphire-600 dark:bg-sapphire-400'}"></span>` : ''}</button>`);
+          const has = Boolean(byDay[d]);
+          const sel = ui.bdaySelectedDay === d;
+          const isNow = now.getFullYear() === y && now.getMonth() === mo && now.getDate() === d;
+          cells.push(`
+            <button type="button" data-cal-day="${d}" class="press h-12 rounded-xl flex flex-col items-center justify-center gap-1 border text-xs font-semibold tabular ${
+              sel ? 'sapphire-grad text-white border-transparent shadow'
+              : has ? 'bg-sapphire-50 dark:bg-navy-800 border-sapphire-200 dark:border-sapphire-500/40'
+              : isNow ? 'border-gold-500'
+              : 'border-transparent hover:bg-sapphire-50/60 dark:hover:bg-navy-800/50'
+            }" style="${sel ? '' : 'color: var(--text-primary);'}">
+              <span>${d}</span>
+              ${has ? `<span class="w-1.5 h-1.5 rounded-full ${sel ? 'bg-gold-400' : 'bg-sapphire-600 dark:bg-sapphire-400'}"></span>` : ''}
+            </button>`);
         }
         const shown = ui.bdaySelectedDay && byDay[ui.bdaySelectedDay] ? byDay[ui.bdaySelectedDay] : monthList;
-        body = `<div class="lux-card rounded-2xl p-5 space-y-5"><div class="flex items-center justify-between"><button type="button" id="bday-prev-month" class="press p-2 rounded-xl lux-subtle"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><h3 class="font-sans tracking-tight text-lg font-bold">${MONTH_NAMES[mo]} ${y}</h3><button type="button" id="bday-next-month" class="press p-2 rounded-xl lux-subtle"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div><div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase opacity-50"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="grid grid-cols-7 gap-1">${cells.join('')}</div><div class="pt-4 border-t space-y-2" style="border-color: var(--border-line);">${shown.length === 0 ? `<div class="text-xs" style="color: var(--text-secondary);">No birthdays this month.</div>` : shown.map(m => `<button type="button" data-open-member="${esc(m.id)}" class="press w-full flex items-center justify-between gap-3 p-3.5 rounded-xl lux-subtle text-left"><div><div class="text-sm font-bold">${esc(m.fullName)}</div><div class="text-xs" style="color: var(--text-secondary);">${fmtBirthdayShort(m.birthday)}</div></div><span class="text-xs font-bold px-2.5 py-1 rounded-full ${m.binfo.isToday ? 'gold-grad text-navy-950' : 'bg-sapphire-50 text-sapphire-700 dark:bg-navy-900 dark:text-sapphire-400'}">${m.binfo.isToday ? 'Today' : `${m.binfo.daysRemaining}d`}</span></button>`).join('')}</div></div>`;
+        body = `
+          <div class="lux-card rounded-2xl p-5 space-y-5">
+            <div class="flex items-center justify-between">
+              <button type="button" id="bday-prev-month" class="press p-2 rounded-xl lux-subtle"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <h3 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">${MONTH_NAMES[mo]} ${y}</h3>
+              <button type="button" id="bday-next-month" class="press p-2 rounded-xl lux-subtle"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase opacity-50"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+            <div class="grid grid-cols-7 gap-1">${cells.join('')}</div>
+            <div class="pt-4 border-t space-y-2" style="border-color: var(--border-line);">
+              ${shown.length === 0 ? `<div class="text-xs" style="color: var(--text-secondary);">No birthdays this month.</div>` : shown.map(m => `
+                <button type="button" data-open-member="${esc(m.id)}" class="press w-full flex items-center justify-between gap-3 p-3.5 rounded-xl lux-subtle text-left">
+                  <div><div class="text-sm font-bold" style="color: var(--text-primary);">${esc(m.fullName)}</div><div class="text-xs" style="color: var(--text-secondary);">${fmtBirthdayShort(m.birthday)}</div></div>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full ${m.binfo.isToday ? 'gold-grad text-navy-950' : 'bg-sapphire-50 text-sapphire-700 dark:bg-navy-900 dark:text-sapphire-400'}">${m.binfo.isToday ? 'Today' : `${m.binfo.daysRemaining}d`}</span>
+                </button>`).join('')}
+            </div>
+          </div>`;
       } else {
-        body = enriched.length === 0 ? `<div class="lux-card rounded-2xl p-10 text-center text-sm" style="color: var(--text-secondary);">No birthdays added yet.</div>` : `<div class="space-y-3">${enriched.map(m => `<button type="button" data-open-member="${esc(m.id)}" class="press w-full lux-card rounded-2xl p-4 flex items-center justify-between gap-3 text-left"><div class="flex items-center gap-3.5 min-w-0"><div class="w-11 h-11 rounded-2xl navy-grad text-white text-xs font-bold flex items-center justify-center shrink-0">${esc(initials(m.fullName))}</div><div class="min-w-0"><div class="font-bold text-sm truncate">${esc(m.fullName)}</div><div class="text-xs mt-0.5" style="color: var(--text-secondary);">${fmtBirthdayShort(m.birthday)} • ${esc(m.role || 'Member')}</div></div></div><span class="text-xs font-bold px-3 py-1 rounded-full shrink-0 tabular ${m.binfo.isToday ? 'gold-grad text-navy-950' : 'lux-subtle text-sapphire-600 dark:text-sapphire-400'}">${m.binfo.isToday ? 'TODAY' : `${m.binfo.daysRemaining}d left`}</span></button>`).join('')}</div>`;
+        body = enriched.length === 0
+          ? `<div class="lux-card rounded-2xl p-10 text-center text-sm" style="color: var(--text-secondary);">No birthdays added yet.</div>`
+          : `<div class="space-y-3">${enriched.map(m => `
+              <button type="button" data-open-member="${esc(m.id)}" class="press w-full lux-card rounded-2xl p-4 flex items-center justify-between gap-3 text-left">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-11 h-11 rounded-2xl navy-grad text-white text-xs font-bold flex items-center justify-center shrink-0">${esc(initials(m.fullName))}</div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm truncate" style="color: var(--text-primary);">${esc(m.fullName)}</div>
+                    <div class="text-xs mt-0.5" style="color: var(--text-secondary);">${fmtBirthdayShort(m.birthday)} • ${esc(m.role || 'Member')}</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full shrink-0 tabular ${m.binfo.isToday ? 'gold-grad text-navy-950' : 'lux-subtle text-sapphire-600 dark:text-sapphire-400'}">${m.binfo.isToday ? 'TODAY' : `${m.binfo.daysRemaining}d left`}</span>
+              </button>`).join('')}</div>`;
       }
-      return `<div class="space-y-5">${todayList.length ? `<div class="navy-grad rounded-3xl p-6 text-white shadow-xl border border-gold-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl gold-grad text-navy-950 flex items-center justify-center shrink-0"><i data-lucide="cake" class="w-6 h-6"></i></div><div><div class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gold-400">Birthday Today</div><h2 class="font-sans tracking-tight text-2xl font-bold mt-0.5">${todayList.map(m => esc(m.fullName)).join(' & ')}</h2></div></div><button type="button" data-copy-bday="${esc(todayList[0].id)}" class="press px-4 py-2.5 rounded-xl gold-grad text-navy-950 text-xs font-extrabold shadow shrink-0">Copy Wish</button></div>` : ''}<div class="flex items-center justify-between gap-3 flex-wrap"><div class="inline-flex p-1 rounded-xl lux-subtle gap-1"><button type="button" data-bday-view="list" class="press px-3.5 py-1.5 rounded-lg text-xs font-bold ${ui.bdayView === 'list' ? 'sapphire-grad text-white' : ''}">Upcoming</button><button type="button" data-bday-view="calendar" class="press px-3.5 py-1.5 rounded-lg text-xs font-bold ${ui.bdayView === 'calendar' ? 'sapphire-grad text-white' : ''}">Calendar</button></div>${isAdmin() ? `<button type="button" id="add-bday-btn" class="press inline-flex items-center gap-1.5 sapphire-grad text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md"><i data-lucide="plus" class="w-4 h-4"></i>Add Birthday</button>` : ''}</div>${body}</div>`;
+
+      return `
+        <div class="space-y-5">
+          ${banner}
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="inline-flex p-1 rounded-xl lux-subtle gap-1">
+              <button type="button" data-bday-view="list" class="press px-3.5 py-1.5 rounded-lg text-xs font-bold ${ui.bdayView === 'list' ? 'sapphire-grad text-white' : ''}" style="${ui.bdayView === 'list' ? '' : 'color: var(--text-secondary);'}">Upcoming</button>
+              <button type="button" data-bday-view="calendar" class="press px-3.5 py-1.5 rounded-lg text-xs font-bold ${ui.bdayView === 'calendar' ? 'sapphire-grad text-white' : ''}" style="${ui.bdayView === 'calendar' ? '' : 'color: var(--text-secondary);'}">Calendar</button>
+            </div>
+            ${isAdmin() ? `<button type="button" id="add-bday-btn" class="press inline-flex items-center gap-1.5 sapphire-grad text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md"><i data-lucide="plus" class="w-4 h-4"></i>Add Birthday</button>` : ''}
+          </div>
+          ${body}
+          <p class="text-[11px]" style="color: var(--text-secondary);">Member records save in this browser and inside your JSON Backup in Settings.</p>
+        </div>`;
     }
 
+    // =========================================================================
+    // View: Member Details
+    // =========================================================================
     function renderMembers() {
       const q = ui.memberSearch.trim().toLowerCase();
-      const filtered = members.filter(m => (ui.memberStatusFilter === 'All' || m.status === ui.memberStatusFilter) && (ui.memberFeeFilter === 'All' || m.annualFee === ui.memberFeeFilter) && (!q || `${m.fullName} ${m.role}`.toLowerCase().includes(q)));
-      return `<div class="space-y-5"><div class="grid grid-cols-3 gap-3.5"><div class="lux-card rounded-2xl p-4"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Members</div><div class="text-2xl font-extrabold tabular mt-1">${members.length}</div></div><div class="lux-card rounded-2xl p-4"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Active</div><div class="text-2xl font-extrabold tabular mt-1 text-emerald-600 dark:text-emerald-400">${members.filter(m => m.status === 'Active').length}</div></div><div class="lux-card rounded-2xl p-4"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Fees Paid</div><div class="text-2xl font-extrabold tabular mt-1 text-sapphire-600 dark:text-sapphire-400">${members.filter(m => m.annualFee === 'Paid').length}</div></div></div><div class="lux-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3"><div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"></i><input id="member-search-input" type="search" value="${esc(ui.memberSearch)}" placeholder="Search member name…" class="lux-input w-full pl-10 pr-3 py-2.5 rounded-xl text-xs" /></div><div class="flex flex-wrap gap-2"><select id="member-status-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium"><option value="All">All Status</option><option value="Active" ${ui.memberStatusFilter === 'Active' ? 'selected' : ''}>Active</option><option value="Inactive" ${ui.memberStatusFilter === 'Inactive' ? 'selected' : ''}>Inactive</option></select><select id="member-fee-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium"><option value="All">All Fees</option><option value="Paid" ${ui.memberFeeFilter === 'Paid' ? 'selected' : ''}>Paid</option><option value="Not Paid" ${ui.memberFeeFilter === 'Not Paid' ? 'selected' : ''}>Not Paid</option></select>${isAdmin() ? `<button type="button" id="add-member-btn" class="press inline-flex items-center gap-1.5 sapphire-grad text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md"><i data-lucide="user-plus" class="w-4 h-4"></i>Add</button>` : ''}</div></div>${filtered.length === 0 ? `<div class="lux-card rounded-2xl p-10 text-center text-sm" style="color: var(--text-secondary);">No members match your filter yet.</div>` : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${filtered.map(m => `<button type="button" data-open-member="${esc(m.id)}" class="press lux-card lux-card-hover rounded-2xl p-5 text-left flex items-start gap-4"><div class="w-12 h-12 rounded-2xl navy-grad text-white font-bold text-sm flex items-center justify-center shrink-0">${esc(initials(m.fullName))}</div><div class="min-w-0 flex-1"><div class="font-bold text-sm truncate">${esc(m.fullName)}</div><div class="text-xs mt-0.5 truncate" style="color: var(--text-secondary);">${esc(m.role || 'Member')} • ${fmtBirthdayShort(m.birthday)}</div><div class="flex flex-wrap gap-1.5 mt-3"><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${m.status === 'Active' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'}">${esc(m.status || 'Active')}</span><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${m.annualFee === 'Paid' ? 'bg-sapphire-50 text-sapphire-700 dark:bg-sapphire-600/20 dark:text-sapphire-400' : 'bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'}">Fee: ${esc(m.annualFee || 'Not Paid')}</span><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full lux-subtle">Chair: ${getChairedProjectsForMember(m).length ? 'Yes' : 'No'}</span></div></div></button>`).join('')}</div>`}</div>`;
+      const filtered = members.filter(m => {
+        if (ui.memberStatusFilter !== 'All' && m.status !== ui.memberStatusFilter) return false;
+        if (ui.memberFeeFilter !== 'All' && m.annualFee !== ui.memberFeeFilter) return false;
+        if (q && !`${m.fullName} ${m.role}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const activeCount = members.filter(m => m.status === 'Active').length;
+      const paidCount = members.filter(m => m.annualFee === 'Paid').length;
+
+      return `
+        <div class="space-y-5">
+          <div class="grid grid-cols-3 gap-3.5">
+            <div class="lux-card rounded-2xl p-4"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Members</div><div class="text-2xl font-extrabold tabular mt-1" style="color: var(--text-primary);">${members.length}</div></div>
+            <div class="lux-card rounded-2xl p-4"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Active</div><div class="text-2xl font-extrabold tabular mt-1 text-emerald-600 dark:text-emerald-400">${activeCount}</div></div>
+            <div class="lux-card rounded-2xl p-4"><div class="text-[11px] font-semibold" style="color: var(--text-secondary);">Fees Paid</div><div class="text-2xl font-extrabold tabular mt-1 text-sapphire-600 dark:text-sapphire-400">${paidCount}</div></div>
+          </div>
+
+          <div class="lux-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50"></i>
+              <input id="member-search-input" type="search" value="${esc(ui.memberSearch)}" placeholder="Search member name…" class="lux-input w-full pl-10 pr-3 py-2.5 rounded-xl text-xs" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="member-status-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium">
+                <option value="All">All Status</option>
+                <option value="Active" ${ui.memberStatusFilter === 'Active' ? 'selected' : ''}>Active</option>
+                <option value="Inactive" ${ui.memberStatusFilter === 'Inactive' ? 'selected' : ''}>Inactive</option>
+              </select>
+              <select id="member-fee-filter" class="lux-input px-3 py-2.5 rounded-xl text-xs font-medium">
+                <option value="All">All Fees</option>
+                <option value="Paid" ${ui.memberFeeFilter === 'Paid' ? 'selected' : ''}>Paid</option>
+                <option value="Not Paid" ${ui.memberFeeFilter === 'Not Paid' ? 'selected' : ''}>Not Paid</option>
+              </select>
+              ${isAdmin() ? `<button type="button" id="add-member-btn" class="press inline-flex items-center gap-1.5 sapphire-grad text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md"><i data-lucide="user-plus" class="w-4 h-4"></i>Add</button>` : ''}
+            </div>
+          </div>
+
+          ${filtered.length === 0
+            ? `<div class="lux-card rounded-2xl p-10 text-center text-sm" style="color: var(--text-secondary);">No members match your filter yet.</div>`
+            : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${filtered.map(m => {
+                const chaired = getChairedProjectsForMember(m);
+                return `
+                  <button type="button" data-open-member="${esc(m.id)}" class="press lux-card lux-card-hover rounded-2xl p-5 text-left flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl navy-grad text-white font-bold text-sm flex items-center justify-center shrink-0">${esc(initials(m.fullName))}</div>
+                    <div class="min-w-0 flex-1">
+                      <div class="font-bold text-sm truncate" style="color: var(--text-primary);">${esc(m.fullName)}</div>
+                      <div class="text-xs mt-0.5 truncate" style="color: var(--text-secondary);">${esc(m.role || 'Member')} • ${fmtBirthdayShort(m.birthday)}</div>
+                      <div class="flex flex-wrap gap-1.5 mt-3">
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${m.status === 'Active' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'}">${esc(m.status || 'Active')}</span>
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${m.annualFee === 'Paid' ? 'bg-sapphire-50 text-sapphire-700 dark:bg-sapphire-600/20 dark:text-sapphire-400' : 'bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'}">Fee: ${esc(m.annualFee || 'Not Paid')}</span>
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full lux-subtle" style="color: var(--text-secondary);">Chair: ${chaired.length ? 'Yes' : 'No'}</span>
+                      </div>
+                    </div>
+                  </button>`;
+              }).join('')}</div>`}
+        </div>`;
     }
 
+    // =========================================================================
+    // View: Settings & Backup (NO preview role-switch buttons!)
+    // =========================================================================
     function renderSettings() {
       const isDark = document.documentElement.classList.contains('dark');
-      return `<div class="max-w-2xl space-y-5"><div class="lux-card rounded-2xl p-6 flex items-center justify-between gap-4"><div><h2 class="font-sans tracking-tight text-lg font-bold">Appearance</h2><p class="text-xs mt-0.5" style="color: var(--text-secondary);">Currently using <strong>${isDark ? 'Dark Mode' : 'Light Mode'}</strong></p></div><div class="theme-pill"><button type="button" data-theme-opt="light" class="theme-pill-btn press"><i data-lucide="sun" class="w-4 h-4"></i></button><button type="button" data-theme-opt="dark" class="theme-pill-btn press"><i data-lucide="moon" class="w-4 h-4"></i></button></div></div>${isAdmin() ? `<div class="lux-card rounded-2xl p-6 space-y-3"><div class="flex items-center gap-2 font-sans tracking-tight text-lg font-bold"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-500"></i>Secretary Mode Active</div><button type="button" id="copy-viewer-link-btn" class="press w-full py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Copy Read-Only Link</button></div>` : `<div class="lux-card rounded-2xl p-6 space-y-3"><div class="flex items-center gap-2 font-sans tracking-tight text-lg font-bold"><i data-lucide="lock" class="w-5 h-5 text-sapphire-600 dark:text-sapphire-400"></i>Secretary Unlock</div><form id="unlock-secretary-form" class="flex gap-2"><input id="unlock-key-input" type="password" placeholder="Enter Secretary key" class="lux-input flex-1 px-3.5 py-2.5 rounded-xl text-xs" required /><button type="submit" class="press px-5 py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Unlock</button></form></div>`}${isAdmin() ? `<form id="club-settings-form" class="lux-card rounded-2xl p-6 space-y-4"><h2 class="font-sans tracking-tight text-lg font-bold">Club Details</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Club Name</label><input name="clubName" value="${esc(state.settings.clubName)}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">District</label><input name="district" value="${esc(state.settings.district)}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Leoistic Year</label><input name="leoYear" value="${esc(state.settings.leoYear)}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Cutoff Day (1–28)</label><input name="deadlineDay" type="number" min="1" max="28" value="${num(state.settings.deadlineDay) || 5}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div></div><button type="submit" class="press px-5 py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Save Club Details</button></form>` : ''}<div class="lux-card rounded-2xl p-6 space-y-3"><h2 class="font-sans tracking-tight text-lg font-bold">Backup & Restore</h2><div class="flex flex-wrap gap-2.5"><button type="button" id="btn-export-json" class="press px-4 py-2.5 rounded-xl lux-subtle text-xs font-bold">Download JSON Backup</button>${isAdmin() ? `<button type="button" id="btn-import-json" class="press px-4 py-2.5 rounded-xl lux-subtle text-xs font-bold">Restore JSON Backup</button>` : ''}</div></div></div>`;
+      return `
+        <div class="max-w-2xl space-y-5">
+          <div class="lux-card rounded-2xl p-6 flex items-center justify-between gap-4">
+            <div>
+              <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">Appearance</h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Currently using <strong>${isDark ? 'Dark Mode' : 'Light Mode'}</strong></p>
+            </div>
+            <div class="theme-pill">
+              <button type="button" data-theme-opt="light" class="theme-pill-btn press" title="Light Mode"><i data-lucide="sun" class="w-4 h-4"></i></button>
+              <button type="button" data-theme-opt="dark" class="theme-pill-btn press" title="Dark Mode"><i data-lucide="moon" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          ${isAdmin() ? `
+            <div class="lux-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center gap-2 font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-500"></i>President / Admin Mode Active</div>
+              <p class="text-xs" style="color: var(--text-secondary);">You have full access to everything. Share the Member View link below (no account needed) or use the link icon on any project to share a Chairperson link.</p>
+              <button type="button" id="copy-viewer-link-btn" class="press w-full py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Copy Member View Link</button>
+            </div>` : `
+            <div class="lux-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center gap-2 font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);"><i data-lucide="lock" class="w-5 h-5 text-sapphire-600 dark:text-sapphire-400"></i>Secretary Unlock</div>
+              <p class="text-xs" style="color: var(--text-secondary);">Enter your secret key to unlock editing on this device. Your key is verified securely by Google Sheets and never stored in this public page.</p>
+              <form id="unlock-secretary-form" class="flex gap-2">
+                <input id="unlock-key-input" type="password" placeholder="Enter Secretary key" class="lux-input flex-1 px-3.5 py-2.5 rounded-xl text-xs" required />
+                <button type="submit" class="press px-5 py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Unlock</button>
+              </form>
+            </div>`}
+
+          ${isAdmin() ? `
+            <form id="club-settings-form" class="lux-card rounded-2xl p-6 space-y-4">
+              <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">Club Details</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Club Name</label><input name="clubName" value="${esc(state.settings.clubName)}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div>
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">District</label><input name="district" value="${esc(state.settings.district)}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div>
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Leoistic Year</label><input name="leoYear" value="${esc(state.settings.leoYear)}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div>
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Cutoff Day (1–28)</label><input name="deadlineDay" type="number" min="1" max="28" value="${num(state.settings.deadlineDay) || 5}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div>
+              </div>
+              <button type="submit" class="press px-5 py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Save Club Details</button>
+            </form>` : ''}
+
+          <div class="lux-card rounded-2xl p-6 space-y-3">
+            <h2 class="font-sans tracking-tight text-lg font-bold" style="color: var(--text-primary);">Backup & Restore</h2>
+            <p class="text-xs" style="color: var(--text-secondary);">Download a complete JSON copy of projects, meetings, and member records anytime.</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" id="btn-export-json" class="press px-4 py-2.5 rounded-xl lux-subtle text-xs font-bold" style="color: var(--text-primary);">Download JSON Backup</button>
+              ${isAdmin() ? `<button type="button" id="btn-import-json" class="press px-4 py-2.5 rounded-xl lux-subtle text-xs font-bold" style="color: var(--text-primary);">Restore JSON Backup</button>` : ''}
+            </div>
+          </div>
+        </div>`;
     }
 
+    // =========================================================================
+    // Drawer: Project Details / Edit / Photos / MyLEO Blocks
+    // =========================================================================
     function renderDrawer() {
       if (ui.drawerType === 'member') return renderMemberDrawer();
       const p = state.projects.find(x => x.id === ui.openProjectId);
       if (!p) { closeDrawer(); return; }
-      const editable = canEditProject(p), photos = Array.isArray(p.photos) ? p.photos : [];
-      const tabBtn = (id, label) => `<button type="button" data-dtab="${id}" class="press px-3.5 py-2 rounded-xl text-xs font-bold ${ui.drawerTab === id ? 'sapphire-grad text-white' : 'lux-subtle'}">${label}</button>`;
+      const editable = canEditProject(p);
+      const photos = Array.isArray(p.photos) ? p.photos : [];
+      const tabBtn = (id, label) => `<button type="button" data-dtab="${id}" class="press px-3.5 py-2 rounded-xl text-xs font-bold ${ui.drawerTab === id ? 'sapphire-grad text-white' : 'lux-subtle'}" style="${ui.drawerTab === id ? '' : 'color: var(--text-secondary);'}">${label}</button>`;
+
       let body = '';
       if (ui.drawerTab === 'photos') {
-        body = `<div class="space-y-4">${editable ? `<label class="press cursor-pointer lux-subtle rounded-2xl p-5 border-dashed border-2 flex flex-col items-center justify-center gap-2 text-center"><i data-lucide="upload" class="w-5 h-5 text-sapphire-600 dark:text-sapphire-400"></i><span class="text-xs font-bold">Upload Project Photos</span><input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" /></label>` : ''}${photos.length === 0 ? `<div class="text-xs text-center py-8" style="color: var(--text-secondary);">No photos uploaded yet.</div>` : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">${photos.map(ph => `<div class="lux-card rounded-2xl overflow-hidden"><div class="h-44 navy-grad cursor-pointer" data-lb-src="${esc(driveImgPrimary(ph))}" data-lb-cap="${esc(ph.caption || p.title)}">${imgTag(ph, ph.caption || p.title, 'w-full h-full object-cover')}</div><div class="px-3 py-2 flex items-center justify-between gap-2"><span class="text-[11px] truncate" style="color: var(--text-secondary);">${esc(ph.caption || p.title)}</span>${editable ? `<button type="button" data-delete-photo="${esc(ph.id)}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}</div></div>`).join('')}</div>`}</div>`;
+        body = `
+          <div class="space-y-4">
+            ${editable ? `
+              <label class="press cursor-pointer lux-subtle rounded-2xl p-5 border-dashed border-2 flex flex-col items-center justify-center gap-2 text-center" style="border-color: var(--border-line);">
+                <i data-lucide="upload" class="w-5 h-5 text-sapphire-600 dark:text-sapphire-400"></i>
+                <span class="text-xs font-bold" style="color: var(--text-primary);">Upload Project Photos</span>
+                <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" />
+              </label>` : ''}
+            ${photos.length === 0
+              ? `<div class="text-xs text-center py-8" style="color: var(--text-secondary);">No photos uploaded yet.</div>`
+              : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">${photos.map(ph => `
+                  <div class="lux-card rounded-2xl overflow-hidden">
+                    <div class="h-44 navy-grad cursor-pointer" data-lb-src="${esc(driveImgPrimary(ph))}" data-lb-cap="${esc(ph.caption || p.title)}">
+                      ${imgTag(ph, ph.caption || p.title, 'w-full h-full object-cover')}
+                    </div>
+                    <div class="px-3 py-2 flex items-center justify-between gap-2">
+                      <span class="text-[11px] truncate" style="color: var(--text-secondary);">${esc(ph.caption || p.title)}</span>
+                      ${editable ? `<button type="button" data-delete-photo="${esc(ph.id)}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                    </div>
+                  </div>`).join('')}</div>`}
+          </div>`;
       } else if (ui.drawerTab === 'myleo') {
-        const block = `Project Title: ${p.title}\nAvenue: ${p.avenue}\nDate: ${fmtDate(p.targetDate)}\nChairperson: ${p.chairperson || 'TBD'}\nVolunteers: ${num(p.leoVolunteers)} Leos, ${num(p.nonMemberVolunteers)} Non-Members\nHours: ${calcHours(p)}\nServed: ${getEffectivePeople(p)}\nSpent: ${fmtMoney(getEffectiveSpent(p))}\nSummary: ${p.summary || 'Pending'}`;
-        body = `<div class="space-y-4"><pre class="lux-subtle rounded-2xl p-4 text-xs whitespace-pre-wrap leading-relaxed font-sans">${esc(block)}</pre><button type="button" id="copy-myleo-block" class="press w-full py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Copy MyLEO Report Block</button></div>`;
-      } else if (editable) {
-        body = `<form id="edit-project-form" class="space-y-4"><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Project Title</label><input name="title" value="${esc(p.title)}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" required /></div><div class="grid grid-cols-2 gap-3"><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Avenue</label><select name="avenue" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs">${AVENUES.map(a => `<option value="${esc(a)}" ${p.avenue === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Status</label><select name="status" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs">${STATUS_LIST.map(s => `<option value="${esc(s)}" ${p.status === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Chairperson</label><input name="chairperson" value="${esc(p.chairperson || '')}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Date</label><input name="targetDate" type="date" value="${esc(p.targetDate || '')}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div></div><div class="grid grid-cols-3 gap-2.5"><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Leos</label><input name="leoVolunteers" type="number" min="0" value="${num(p.leoVolunteers)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Hours Each</label><input name="hoursPerVolunteer" type="number" min="0" step="0.5" value="${num(p.hoursPerVolunteer)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Served</label><input name="peopleServed" type="number" min="0" value="${num(p.peopleServed)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Non-Members</label><input name="nonMemberVolunteers" type="number" min="0" value="${num(p.nonMemberVolunteers)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Funds Spent</label><input name="fundsSpent" type="number" min="0" value="${num(p.fundsSpent)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div></div><div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Summary</label><textarea name="summary" rows="3" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs">${esc(p.summary || '')}</textarea></div><div class="flex items-center gap-2.5 pt-2"><button type="submit" class="press flex-1 py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Save Changes</button>${isAdmin() ? `<button type="button" id="delete-project-btn" class="press p-3 rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300" aria-label="Delete project"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}</div></form>`;
+        const block = [
+          `Project Title: ${p.title}`,
+          `Avenue: ${p.avenue}`,
+          `Date: ${fmtDate(p.targetDate)}`,
+          `Chairperson: ${p.chairperson || 'TBD'}`,
+          `Leo Volunteers: ${num(p.leoVolunteers)} | Non-Members: ${num(p.nonMemberVolunteers)}`,
+          `Total Volunteer Hours: ${calcHours(p)}`,
+          `Beneficiaries: ${getEffectivePeople(p)}`,
+          `Funds Spent: ${fmtMoney(getEffectiveSpent(p))}`,
+          `Summary: ${p.summary || 'Pending'}`,
+        ].join('\n');
+        body = `
+          <div class="space-y-4">
+            <pre class="lux-subtle rounded-2xl p-4 text-xs whitespace-pre-wrap leading-relaxed font-sans" style="color: var(--text-primary);">${esc(block)}</pre>
+            <button type="button" id="copy-myleo-block" class="press w-full py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Copy MyLEO Report Block</button>
+          </div>`;
       } else {
-        body = `<div class="space-y-4"><div class="grid grid-cols-2 gap-3"><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Status</div><div class="text-xs font-bold mt-1">${esc(getStatusMeta(p.status).label)}</div></div><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Date</div><div class="text-xs font-bold mt-1">${fmtDate(p.targetDate)}</div></div><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Volunteer Hours</div><div class="text-xs font-bold mt-1 tabular">${calcHours(p)} hrs</div></div><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">People Served</div><div class="text-xs font-bold mt-1 tabular">${getEffectivePeople(p)}</div></div><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Funds Spent</div><div class="text-xs font-bold mt-1 tabular">${fmtMoney(getEffectiveSpent(p))}</div></div><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Chairperson</div><div class="text-xs font-bold mt-1 truncate">${esc(p.chairperson || 'TBD')}</div></div></div>${p.summary ? `<div class="lux-subtle rounded-xl p-4 text-xs leading-relaxed">${esc(p.summary)}</div>` : ''}</div>`;
+        if (editable) {
+          body = `
+            <form id="edit-project-form" class="space-y-4">
+              <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Project Title</label><input name="title" value="${esc(p.title)}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" required /></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Avenue</label><select name="avenue" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs">${AVENUES.map(a => `<option value="${esc(a)}" ${p.avenue === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></div>
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Status</label><select name="status" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs">${STATUS_LIST.map(s => `<option value="${esc(s)}" ${p.status === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Chairperson</label><input name="chairperson" value="${esc(p.chairperson || '')}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div>
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Date</label><input name="targetDate" type="date" value="${esc(p.targetDate || '')}" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs" /></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Leos</label><input name="leoVolunteers" type="number" min="0" value="${num(p.leoVolunteers)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div>
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Hours Each</label><input name="hoursPerVolunteer" type="number" min="0" step="0.5" value="${num(p.hoursPerVolunteer)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div>
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Served</label><input name="peopleServed" type="number" min="0" value="${num(p.peopleServed)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Non-Members</label><input name="nonMemberVolunteers" type="number" min="0" value="${num(p.nonMemberVolunteers)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div>
+                <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Funds Spent (${esc(state.settings.currency || 'LKR')})</label><input name="fundsSpent" type="number" min="0" value="${num(p.fundsSpent)}" class="lux-input w-full px-3 py-2 rounded-xl text-xs" /></div>
+              </div>
+              <div><label class="text-[11px] font-semibold block mb-1" style="color: var(--text-secondary);">Summary</label><textarea name="summary" rows="3" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs">${esc(p.summary || '')}</textarea></div>
+              <div class="flex items-center gap-2.5 pt-2">
+                <button type="submit" class="press flex-1 py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-sm">Save Changes</button>
+                ${isAdmin() ? `<button type="button" id="delete-project-btn" class="press p-3 rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300" aria-label="Delete project"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+              </div>
+            </form>`;
+        } else {
+          body = `
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Status</div><div class="text-xs font-bold mt-1">${esc(getStatusMeta(p.status).label)}</div></div>
+                <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Date</div><div class="text-xs font-bold mt-1">${fmtDate(p.targetDate)}</div></div>
+                <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Volunteer Hours</div><div class="text-xs font-bold mt-1 tabular">${calcHours(p)} hrs</div></div>
+                <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">People Served</div><div class="text-xs font-bold mt-1 tabular">${getEffectivePeople(p)}</div></div>
+                <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Funds Spent</div><div class="text-xs font-bold mt-1 tabular">${fmtMoney(getEffectiveSpent(p))}</div></div>
+                <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Chairperson</div><div class="text-xs font-bold mt-1 truncate">${esc(p.chairperson || 'TBD')}</div></div>
+              </div>
+              ${p.summary ? `<div class="lux-subtle rounded-xl p-4 text-xs leading-relaxed" style="color: var(--text-primary);">${esc(p.summary)}</div>` : ''}
+            </div>`;
+        }
       }
-      document.getElementById('drawer-content').innerHTML = `<div class="relative h-48 shrink-0 navy-grad overflow-hidden">${photos.length ? imgTag(photos[0], p.title, 'w-full h-full object-cover') : ''}<div class="absolute inset-0 photo-scrim"></div><button type="button" id="close-drawer-btn" class="press absolute top-4 right-4 p-2 rounded-full bg-navy-950/70 text-white"><i data-lucide="x" class="w-4 h-4"></i></button><div class="absolute bottom-4 left-5 right-5"><div class="font-sans tracking-tight text-xl font-bold text-white leading-tight drop-shadow">${esc(p.title)}</div><div class="mt-1.5">${avenueBadge(p.avenue, true)}</div></div></div><div class="p-5 flex-1 space-y-5"><div class="flex gap-2">${tabBtn('details', 'Details')}${tabBtn('photos', `Photos (${photos.length})`)}${tabBtn('myleo', 'MyLEO')}</div>${body}</div>`;
+
+      document.getElementById('drawer-content').innerHTML = `
+        <div class="relative h-48 shrink-0 navy-grad overflow-hidden">
+          ${photos.length ? imgTag(photos[0], p.title, 'w-full h-full object-cover') : ''}
+          <div class="absolute inset-0 photo-scrim"></div>
+          <button type="button" id="close-drawer-btn" class="press absolute top-4 right-4 p-2 rounded-full bg-navy-950/70 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <div class="absolute bottom-4 left-5 right-5">
+            <div class="font-sans tracking-tight text-xl font-bold text-white leading-tight drop-shadow">${esc(p.title)}</div>
+            <div class="mt-2">${avenueBadge(p.avenue, 'glass')}</div>
+          </div>
+        </div>
+        <div class="p-5 flex-1 space-y-5">
+          <div class="flex gap-2">${tabBtn('details', 'Details')}${tabBtn('photos', `Photos (${photos.length})`)}${tabBtn('myleo', 'MyLEO')}</div>
+          ${body}
+        </div>`;
       bindDrawerEvents(p, editable);
       if (window.lucide) lucide.createIcons();
     }
@@ -692,11 +1486,38 @@
     function renderMemberDrawer() {
       const m = members.find(x => x.id === ui.openMemberId);
       if (!m) { closeDrawer(); return; }
-      const chaired = getChairedProjectsForMember(m), participated = Array.isArray(m.participatedProjects) ? m.participatedProjects : [];
-      document.getElementById('drawer-content').innerHTML = `<div class="navy-grad p-6 text-white relative"><button type="button" id="close-drawer-btn" class="press absolute top-4 right-4 p-2 rounded-full bg-white/15 text-white"><i data-lucide="x" class="w-4 h-4"></i></button><div class="w-14 h-14 rounded-2xl gold-grad text-navy-950 font-extrabold text-lg flex items-center justify-center shadow">${esc(initials(m.fullName))}</div><h2 class="font-sans tracking-tight text-2xl font-bold mt-3">${esc(m.fullName)}</h2><p class="text-xs text-blue-100/90 mt-0.5">${esc(m.role || 'Member')}</p></div><div class="p-6 space-y-5 flex-1"><div class="grid grid-cols-2 gap-3"><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Status</div><div class="text-xs font-bold mt-1">${esc(m.status || 'Active')}</div></div><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Annual Fee</div><div class="text-xs font-bold mt-1">${esc(m.annualFee || 'Not Paid')}</div></div><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Birthday</div><div class="text-xs font-bold mt-1">${fmtDate(m.birthday)}</div></div><div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Chairperson?</div><div class="text-xs font-bold mt-1">${chaired.length ? 'Yes' : 'No'}</div></div></div><div><div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">Projects Chaired</div><div class="text-xs">${chaired.length ? chaired.map(esc).join(', ') : 'None yet'}</div></div><div><div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">Participated In</div><div class="text-xs">${participated.length ? participated.map(esc).join(', ') : 'None listed'}</div></div>${isAdmin() ? `<div class="pt-4 border-t flex gap-2.5" style="border-color: var(--border-line);"><button type="button" id="edit-member-btn" class="press flex-1 py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold">Edit Member</button><button type="button" id="delete-member-btn" class="press px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300 text-xs font-bold">Delete</button></div>` : ''}</div>`;
+      const chaired = getChairedProjectsForMember(m);
+      const participated = Array.isArray(m.participatedProjects) ? m.participatedProjects : [];
+      document.getElementById('drawer-content').innerHTML = `
+        <div class="navy-grad p-6 text-white relative">
+          <button type="button" id="close-drawer-btn" class="press absolute top-4 right-4 p-2 rounded-full bg-white/15 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <div class="w-14 h-14 rounded-2xl gold-grad text-navy-950 font-extrabold text-lg flex items-center justify-center shadow">${esc(initials(m.fullName))}</div>
+          <h2 class="font-sans tracking-tight text-2xl font-bold mt-3">${esc(m.fullName)}</h2>
+          <p class="text-xs text-blue-100/90 mt-0.5">${esc(m.role || 'Member')}</p>
+        </div>
+        <div class="p-6 space-y-5 flex-1">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Status</div><div class="text-xs font-bold mt-1">${esc(m.status || 'Active')}</div></div>
+            <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Annual Fee</div><div class="text-xs font-bold mt-1">${esc(m.annualFee || 'Not Paid')}</div></div>
+            <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Birthday</div><div class="text-xs font-bold mt-1">${fmtDate(m.birthday)}</div></div>
+            <div class="lux-subtle rounded-xl p-3.5"><div class="text-[10px] font-bold uppercase" style="color: var(--text-secondary);">Chairperson?</div><div class="text-xs font-bold mt-1">${chaired.length ? 'Yes' : 'No'}</div></div>
+          </div>
+          <div><div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">Projects Chaired</div><div class="text-xs leading-relaxed">${chaired.length ? chaired.map(esc).join(', ') : 'None yet'}</div></div>
+          <div><div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">Participated In</div><div class="text-xs leading-relaxed">${participated.length ? participated.map(esc).join(', ') : 'None listed'}</div></div>
+          ${isAdmin() ? `
+            <div class="pt-4 border-t flex gap-2.5" style="border-color: var(--border-line);">
+              <button type="button" id="edit-member-btn" class="press flex-1 py-2.5 rounded-xl sapphire-grad text-white text-xs font-bold">Edit Member</button>
+              <button type="button" id="delete-member-btn" class="press px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300 text-xs font-bold">Delete</button>
+            </div>` : ''}
+        </div>`;
       document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
       document.getElementById('edit-member-btn')?.addEventListener('click', () => openMemberModal(m));
-      document.getElementById('delete-member-btn')?.addEventListener('click', () => openConfirmModal('Delete Member', `Remove ${m.fullName}?`, 'Delete', () => { members = members.filter(x => x.id !== m.id); saveMembers(); closeDrawer(); render(); showToast('Member deleted', 'amber'); }));
+      document.getElementById('delete-member-btn')?.addEventListener('click', () => {
+        openConfirmModal('Delete Member', `Remove ${m.fullName} from your member list?`, 'Delete', () => {
+          members = members.filter(x => x.id !== m.id);
+          saveMembers(); closeDrawer(); render(); showToast('Member deleted', 'amber');
+        });
+      });
       if (window.lucide) lucide.createIcons();
     }
 
@@ -704,89 +1525,246 @@
       document.getElementById('close-drawer-btn')?.addEventListener('click', closeDrawer);
       document.querySelectorAll('[data-dtab]').forEach(btn => btn.addEventListener('click', () => { ui.drawerTab = btn.dataset.dtab; renderDrawer(); }));
       document.querySelectorAll('[data-lb-src]').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.lbSrc, el.dataset.lbCap)));
-      document.getElementById('copy-myleo-block')?.addEventListener('click', () => copyText(`Project Title: ${p.title}\nAvenue: ${p.avenue}\nDate: ${fmtDate(p.targetDate)}\nChairperson: ${p.chairperson || 'TBD'}\nVolunteers: ${num(p.leoVolunteers)} Leos, ${num(p.nonMemberVolunteers)} Non-Members\nHours: ${calcHours(p)}\nServed: ${getEffectivePeople(p)}\nSpent: ${fmtMoney(getEffectiveSpent(p))}\nSummary: ${p.summary || 'Pending'}`, 'MyLEO block copied!'));
+      document.getElementById('copy-myleo-block')?.addEventListener('click', () => {
+        const block = `Project Title: ${p.title}\nAvenue: ${p.avenue}\nDate: ${fmtDate(p.targetDate)}\nChairperson: ${p.chairperson || 'TBD'}\nVolunteers: ${num(p.leoVolunteers)} Leos, ${num(p.nonMemberVolunteers)} Non-Members\nHours: ${calcHours(p)}\nServed: ${getEffectivePeople(p)}\nSpent: ${fmtMoney(getEffectiveSpent(p))}\nSummary: ${p.summary || 'Pending'}`;
+        copyText(block, 'MyLEO block copied!');
+      });
+
       if (!editable) return;
       document.getElementById('edit-project-form')?.addEventListener('submit', e => {
-        e.preventDefault(); const f = e.target;
-        Object.assign(p, { title: f.title.value.trim(), avenue: f.avenue.value, status: f.status.value, chairperson: f.chairperson.value.trim(), targetDate: f.targetDate.value, leoVolunteers: num(f.leoVolunteers.value), nonMemberVolunteers: num(f.nonMemberVolunteers.value), hoursPerVolunteer: num(f.hoursPerVolunteer.value), peopleServed: num(f.peopleServed.value), fundsSpent: num(f.fundsSpent.value), summary: f.summary.value.trim() });
+        e.preventDefault();
+        const f = e.target;
+        p.title = f.title.value.trim();
+        p.avenue = f.avenue.value;
+        p.status = f.status.value;
+        p.chairperson = f.chairperson.value.trim();
+        p.targetDate = f.targetDate.value;
+        p.leoVolunteers = num(f.leoVolunteers.value);
+        p.nonMemberVolunteers = num(f.nonMemberVolunteers.value);
+        p.hoursPerVolunteer = num(f.hoursPerVolunteer.value);
+        p.peopleServed = num(f.peopleServed.value);
+        p.fundsSpent = num(f.fundsSpent.value);
+        p.summary = f.summary.value.trim();
         saveState();
-        if (isLiveMode) apiPost('save_project', { project: p }).then(r => { if (r?.ok && r.project) { Object.assign(p, r.project); saveState(); render(); } }).catch(() => {});
+        if (isLiveMode) apiPost('save_project', { project: p }).then(r => { if (r && r.ok && r.project) { Object.assign(p, r.project); saveState(); render(); } }).catch(() => showToast('Saved locally — sync failed', 'amber'));
         render(); renderDrawer(); showToast('Project saved!', 'green');
       });
-      document.getElementById('delete-project-btn')?.addEventListener('click', () => openConfirmModal('Delete Project', `Delete "${p.title}"?`, 'Delete', () => { state.projects = state.projects.filter(x => x.id !== p.id); saveState(); if (isLiveMode) apiPost('delete_project', { projectId: p.id }).catch(() => {}); closeDrawer(); render(); showToast('Project deleted', 'amber'); }));
+
+      document.getElementById('delete-project-btn')?.addEventListener('click', () => {
+        openConfirmModal('Delete Project', `Permanently delete "${p.title}"?`, 'Delete', () => {
+          state.projects = state.projects.filter(x => x.id !== p.id);
+          saveState();
+          if (isLiveMode) apiPost('delete_project', { projectId: p.id }).catch(() => {});
+          closeDrawer(); render(); showToast('Project deleted', 'amber');
+        });
+      });
+
       document.getElementById('photo-upload-input')?.addEventListener('change', async e => {
-        const files = [...(e.target.files || [])]; if (!files.length) return;
+        const files = [...(e.target.files || [])];
+        if (!files.length) return;
+        showToast(`Uploading ${files.length} photo(s)…`, 'navy');
         p.photos = Array.isArray(p.photos) ? p.photos : [];
         for (const f of files) {
-          const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
-          if (isLiveMode) {
-            const up = await apiPost('upload_photo', { projectId: p.id, dataUrl, filename: f.name, caption: p.title });
-            p.photos.push(up?.ok && up.id ? { id: up.id, dataUrl: up.dataUrl || '', driveLink: up.driveLink || '', caption: p.title } : { id: 'ph-' + Date.now(), dataUrl, caption: p.title });
-          } else { p.photos.push({ id: 'ph-' + Date.now(), dataUrl, caption: p.title }); }
+          try {
+            const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+            if (isLiveMode) {
+              const up = await apiPost('upload_photo', { projectId: p.id, dataUrl, filename: f.name, caption: p.title });
+              if (up && up.ok && up.id) p.photos.push({ id: up.id, dataUrl: up.dataUrl || '', driveLink: up.driveLink || '', caption: p.title });
+              else p.photos.push({ id: 'ph-' + Date.now(), dataUrl, caption: p.title });
+            } else {
+              p.photos.push({ id: 'ph-' + Date.now(), dataUrl, caption: p.title });
+            }
+          } catch (err) { showToast('Could not read image', 'amber'); }
         }
-        saveState(); if (isLiveMode) apiPost('save_project', { project: p }).catch(() => {});
+        saveState();
+        if (isLiveMode) apiPost('save_project', { project: p }).catch(() => {});
         render(); renderDrawer(); showToast('Photos added!', 'green');
       });
-      document.querySelectorAll('[data-delete-photo]').forEach(btn => btn.addEventListener('click', () => { p.photos = (p.photos || []).filter(ph => ph.id !== btn.dataset.deletePhoto); saveState(); if (isLiveMode) apiPost('save_project', { project: p }).catch(() => {}); render(); renderDrawer(); showToast('Photo removed', 'amber'); }));
+
+      document.querySelectorAll('[data-delete-photo]').forEach(btn => btn.addEventListener('click', () => {
+        p.photos = (p.photos || []).filter(ph => ph.id !== btn.dataset.deletePhoto);
+        saveState();
+        if (isLiveMode) apiPost('save_project', { project: p }).catch(() => {});
+        render(); renderDrawer(); showToast('Photo removed', 'amber');
+      }));
     }
 
+    // =========================================================================
+    // Modals: New Project, Log Meeting, Add/Edit Member
+    // =========================================================================
     function openNewProjectModal() {
-      openModal(`<div class="flex items-center justify-between mb-4"><h2 class="font-sans tracking-tight text-xl font-bold">New Project</h2><button type="button" id="modal-close" class="p-1.5 rounded-lg lux-subtle"><i data-lucide="x" class="w-4 h-4"></i></button></div><form id="new-project-form" class="space-y-3.5"><input name="title" placeholder="Project name" required class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" /><div class="grid grid-cols-2 gap-3"><select name="avenue" class="lux-input px-3 py-2.5 rounded-xl text-xs">${AVENUES.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('')}</select><input name="targetDate" type="date" value="${todayISO()}" class="lux-input px-3 py-2.5 rounded-xl text-xs" /></div><input name="chairperson" placeholder="Chairperson name" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" /><textarea name="summary" rows="2" placeholder="Short goal or summary" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs"></textarea><button type="submit" class="press w-full py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-md">Create Project</button></form>`);
+      openModal(`
+        <div class="flex items-center justify-between mb-4"><h2 class="font-sans tracking-tight text-xl font-bold">New Project</h2><button type="button" id="modal-close" class="p-1.5 rounded-lg lux-subtle"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+        <form id="new-project-form" class="space-y-3.5">
+          <input name="title" placeholder="Project name" required class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+          <div class="grid grid-cols-2 gap-3">
+            <select name="avenue" class="lux-input px-3 py-2.5 rounded-xl text-xs">${AVENUES.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('')}</select>
+            <input name="targetDate" type="date" value="${todayISO()}" class="lux-input px-3 py-2.5 rounded-xl text-xs" />
+          </div>
+          <input name="chairperson" placeholder="Chairperson name" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+          <textarea name="summary" rows="2" placeholder="Short goal or summary" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs"></textarea>
+          <button type="submit" class="press w-full py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-md">Create Project</button>
+        </form>`);
       document.getElementById('modal-close').addEventListener('click', closeModal);
       document.getElementById('new-project-form').addEventListener('submit', e => {
-        e.preventDefault(); const f = e.target;
-        const np = { id: 'proj-' + Date.now(), title: f.title.value.trim(), avenue: f.avenue.value, targetDate: f.targetDate.value, chairperson: f.chairperson.value.trim(), status: 'Planned', summary: f.summary.value.trim(), leoVolunteers: 0, nonMemberVolunteers: 0, hoursPerVolunteer: 0, peopleServed: 0, fundsSpent: 0, photos: [] };
-        state.projects.unshift(np); saveState();
-        if (isLiveMode) apiPost('save_project', { project: np }).then(r => { if (r?.ok && r.project) { Object.assign(np, r.project); saveState(); } }).catch(() => {});
-        closeModal(); ui.openProjectId = np.id; ui.drawerType = 'project'; ui.drawerTab = 'details'; render(); openDrawerShell(); renderDrawer(); showToast('Project created!', 'green');
+        e.preventDefault();
+        const f = e.target;
+        const np = {
+          id: 'proj-' + Date.now(), title: f.title.value.trim(), avenue: f.avenue.value,
+          targetDate: f.targetDate.value, chairperson: f.chairperson.value.trim(),
+          status: 'Planned', summary: f.summary.value.trim(),
+          leoVolunteers: 0, nonMemberVolunteers: 0, hoursPerVolunteer: 0, peopleServed: 0, fundsSpent: 0, photos: [],
+        };
+        state.projects.unshift(np);
+        saveState();
+        if (isLiveMode) apiPost('save_project', { project: np }).then(r => { if (r && r.ok && r.project) { Object.assign(np, r.project); saveState(); } }).catch(() => {});
+        closeModal(); ui.openProjectId = np.id; ui.drawerType = 'project'; ui.drawerTab = 'details';
+        render(); openDrawerShell(); renderDrawer(); showToast('Project created!', 'green');
       });
     }
 
     function openNewMeetingModal() {
-      openModal(`<div class="flex items-center justify-between mb-4"><h2 class="font-sans tracking-tight text-xl font-bold">Log Meeting</h2><button type="button" id="modal-close" class="p-1.5 rounded-lg lux-subtle"><i data-lucide="x" class="w-4 h-4"></i></button></div><form id="new-meeting-form" class="space-y-3.5"><input name="title" placeholder="Meeting title" required class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" /><div class="grid grid-cols-2 gap-3"><input name="date" type="date" value="${todayISO()}" class="lux-input px-3 py-2.5 rounded-xl text-xs" /><input name="leosAttended" type="number" min="0" placeholder="Leos attended" class="lux-input px-3 py-2.5 rounded-xl text-xs" /></div><select name="type" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs"><option>General Meeting</option><option>Board Meeting</option><option>Project Briefing</option></select><textarea name="summary" rows="2" placeholder="Key notes" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs"></textarea><button type="submit" class="press w-full py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-md">Save Meeting</button></form>`);
+      openModal(`
+        <div class="flex items-center justify-between mb-4"><h2 class="font-sans tracking-tight text-xl font-bold">Log Meeting</h2><button type="button" id="modal-close" class="p-1.5 rounded-lg lux-subtle"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+        <form id="new-meeting-form" class="space-y-3.5">
+          <input name="title" placeholder="Meeting title" required class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+          <div class="grid grid-cols-2 gap-3">
+            <input name="date" type="date" value="${todayISO()}" class="lux-input px-3 py-2.5 rounded-xl text-xs" />
+            <input name="leosAttended" type="number" min="0" placeholder="Leos attended" class="lux-input px-3 py-2.5 rounded-xl text-xs" />
+          </div>
+          <select name="type" class="lux-input w-full px-3 py-2.5 rounded-xl text-xs"><option>General Meeting</option><option>Board Meeting</option><option>Project Briefing</option></select>
+          <textarea name="summary" rows="2" placeholder="Key notes" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs"></textarea>
+          <button type="submit" class="press w-full py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-md">Save Meeting</button>
+        </form>`);
       document.getElementById('modal-close').addEventListener('click', closeModal);
       document.getElementById('new-meeting-form').addEventListener('submit', e => {
-        e.preventDefault(); const f = e.target;
+        e.preventDefault();
+        const f = e.target;
         const nm = { id: 'mtg-' + Date.now(), title: f.title.value.trim(), date: f.date.value, leosAttended: num(f.leosAttended.value), type: f.type.value, summary: f.summary.value.trim() };
-        state.meetings.unshift(nm); saveState(); if (isLiveMode) apiPost('save_meeting', { meeting: nm }).catch(() => {});
+        state.meetings.unshift(nm);
+        saveState();
+        if (isLiveMode) apiPost('save_meeting', { meeting: nm }).catch(() => {});
         closeModal(); render(); showToast('Meeting saved!', 'green');
       });
     }
 
     function openMemberModal(existing = null) {
       const m = existing || { fullName: '', role: 'Member', birthday: '', status: 'Active', annualFee: 'Not Paid', participatedProjects: [] };
-      openModal(`<div class="flex items-center justify-between mb-4"><h2 class="font-sans tracking-tight text-xl font-bold">${existing ? 'Edit Member' : 'Add Member'}</h2><button type="button" id="modal-close" class="p-1.5 rounded-lg lux-subtle"><i data-lucide="x" class="w-4 h-4"></i></button></div><form id="member-form" class="space-y-3.5"><input name="fullName" value="${esc(m.fullName)}" placeholder="Full name" required class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" /><div class="grid grid-cols-2 gap-3"><input name="role" value="${esc(m.role)}" placeholder="Club role" class="lux-input px-3 py-2.5 rounded-xl text-xs" /><input name="birthday" type="date" value="${esc(m.birthday)}" class="lux-input px-3 py-2.5 rounded-xl text-xs" /></div><div class="grid grid-cols-2 gap-3"><select name="status" class="lux-input px-3 py-2.5 rounded-xl text-xs"><option value="Active" ${m.status === 'Active' ? 'selected' : ''}>Active</option><option value="Inactive" ${m.status === 'Inactive' ? 'selected' : ''}>Inactive</option></select><select name="annualFee" class="lux-input px-3 py-2.5 rounded-xl text-xs"><option value="Paid" ${m.annualFee === 'Paid' ? 'selected' : ''}>Fee Paid</option><option value="Not Paid" ${m.annualFee === 'Not Paid' ? 'selected' : ''}>Fee Not Paid</option></select></div><input name="participated" value="${esc((m.participatedProjects || []).join(', '))}" placeholder="Projects participated (comma-separated)" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" /><button type="submit" class="press w-full py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-md">Save Member</button></form>`);
+      openModal(`
+        <div class="flex items-center justify-between mb-4"><h2 class="font-sans tracking-tight text-xl font-bold">${existing ? 'Edit Member' : 'Add Member'}</h2><button type="button" id="modal-close" class="p-1.5 rounded-lg lux-subtle"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+        <form id="member-form" class="space-y-3.5">
+          <input name="fullName" value="${esc(m.fullName)}" placeholder="Full name" required class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+          <div class="grid grid-cols-2 gap-3">
+            <input name="role" value="${esc(m.role)}" placeholder="Club role" class="lux-input px-3 py-2.5 rounded-xl text-xs" />
+            <input name="birthday" type="date" value="${esc(m.birthday)}" class="lux-input px-3 py-2.5 rounded-xl text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <select name="status" class="lux-input px-3 py-2.5 rounded-xl text-xs"><option value="Active" ${m.status === 'Active' ? 'selected' : ''}>Active</option><option value="Inactive" ${m.status === 'Inactive' ? 'selected' : ''}>Inactive</option></select>
+            <select name="annualFee" class="lux-input px-3 py-2.5 rounded-xl text-xs"><option value="Paid" ${m.annualFee === 'Paid' ? 'selected' : ''}>Fee Paid</option><option value="Not Paid" ${m.annualFee === 'Not Paid' ? 'selected' : ''}>Fee Not Paid</option></select>
+          </div>
+          <input name="participated" value="${esc((m.participatedProjects || []).join(', '))}" placeholder="Projects participated (comma-separated)" class="lux-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+          <button type="submit" class="press w-full py-3 rounded-xl sapphire-grad text-white text-xs font-bold shadow-md">Save Member</button>
+        </form>`);
       document.getElementById('modal-close').addEventListener('click', closeModal);
       document.getElementById('member-form').addEventListener('submit', e => {
-        e.preventDefault(); const f = e.target, participatedProjects = f.participated.value.split(',').map(s => s.trim()).filter(Boolean);
-        if (existing) Object.assign(existing, { fullName: f.fullName.value.trim(), role: f.role.value.trim() || 'Member', birthday: f.birthday.value, status: f.status.value, annualFee: f.annualFee.value, participatedProjects });
-        else members.push({ id: 'mem-' + Date.now(), fullName: f.fullName.value.trim(), role: f.role.value.trim() || 'Member', birthday: f.birthday.value, status: f.status.value, annualFee: f.annualFee.value, participatedProjects });
+        e.preventDefault();
+        const f = e.target;
+        const participatedProjects = f.participated.value.split(',').map(s => s.trim()).filter(Boolean);
+        if (existing) {
+          existing.fullName = f.fullName.value.trim();
+          existing.role = f.role.value.trim() || 'Member';
+          existing.birthday = f.birthday.value;
+          existing.status = f.status.value;
+          existing.annualFee = f.annualFee.value;
+          existing.participatedProjects = participatedProjects;
+        } else {
+          members.push({ id: 'mem-' + Date.now(), fullName: f.fullName.value.trim(), role: f.role.value.trim() || 'Member', birthday: f.birthday.value, status: f.status.value, annualFee: f.annualFee.value, participatedProjects });
+        }
         saveMembers(); closeModal(); render(); if (ui.drawerType === 'member') renderMemberDrawer(); showToast('Member saved!', 'green');
       });
     }
 
     function exportJSON() {
       const blob = new Blob([JSON.stringify({ ...state, members }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `sjc-leo-hub-backup-${todayISO()}.json`; a.click(); URL.revokeObjectURL(a.href); showToast('Backup downloaded', 'green');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `sjc-leo-hub-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Backup downloaded', 'green');
     }
 
+    // =========================================================================
+    // Event Binding
+    // =========================================================================
     function bindPageEvents() {
-      document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => { ui.activeTab = el.dataset.nav; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
-      document.querySelectorAll('[data-theme-opt]').forEach(btn => btn.addEventListener('click', () => { applyTheme(btn.dataset.themeOpt); if (ui.activeTab === 'settings') render(); }));
-      document.querySelectorAll('[data-open-project]').forEach(btn => btn.addEventListener('click', () => { ui.drawerType = 'project'; ui.openProjectId = btn.dataset.openProject; ui.drawerTab = btn.dataset.openTab || 'details'; openDrawerShell(); renderDrawer(); }));
-      document.querySelectorAll('[data-open-member]').forEach(btn => btn.addEventListener('click', () => { ui.drawerType = 'member'; ui.openMemberId = btn.dataset.openMember; openDrawerShell(); renderDrawer(); }));
-      document.querySelectorAll('[data-duplicate-project]').forEach(btn => btn.addEventListener('click', () => { const orig = state.projects.find(x => x.id === btn.dataset.duplicateProject); if (!orig) return; const copy = { ...JSON.parse(JSON.stringify(orig)), id: 'proj-' + Date.now(), title: orig.title + ' (Copy)', status: 'Planned' }; state.projects.unshift(copy); saveState(); if (isLiveMode) apiPost('save_project', { project: copy }).catch(() => {}); render(); showToast('Project duplicated', 'green'); }));
-      document.querySelectorAll('[data-share-chair]').forEach(btn => btn.addEventListener('click', () => { const p = state.projects.find(x => x.id === btn.dataset.shareChair); if (p) copyText(buildLiveShareUrl('chair', p), 'Chair link copied!'); }));
+      document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => {
+        ui.activeTab = el.dataset.nav;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+      document.querySelectorAll('[data-theme-opt]').forEach(btn => btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.themeOpt);
+        if (ui.activeTab === 'settings') render();
+      }));
+      document.querySelectorAll('[data-open-project]').forEach(btn => btn.addEventListener('click', () => {
+        ui.drawerType = 'project'; ui.openProjectId = btn.dataset.openProject; ui.drawerTab = btn.dataset.openTab || 'details';
+        openDrawerShell(); renderDrawer();
+      }));
+      document.querySelectorAll('[data-open-member]').forEach(btn => btn.addEventListener('click', () => {
+        ui.drawerType = 'member'; ui.openMemberId = btn.dataset.openMember;
+        openDrawerShell(); renderDrawer();
+      }));
+      document.querySelectorAll('[data-duplicate-project]').forEach(btn => btn.addEventListener('click', () => {
+        const orig = state.projects.find(x => x.id === btn.dataset.duplicateProject);
+        if (!orig) return;
+        const copy = { ...JSON.parse(JSON.stringify(orig)), id: 'proj-' + Date.now(), title: orig.title + ' (Copy)', status: 'Planned' };
+        state.projects.unshift(copy); saveState();
+        if (isLiveMode) apiPost('save_project', { project: copy }).catch(() => {});
+        render(); showToast('Project duplicated', 'green');
+      }));
+      document.querySelectorAll('[data-share-chair]').forEach(btn => btn.addEventListener('click', () => {
+        const p = state.projects.find(x => x.id === btn.dataset.shareChair);
+        if (p) copyText(buildLiveShareUrl('chair', p), 'Chair link copied!');
+      }));
       document.querySelectorAll('[data-rep-filter]').forEach(btn => btn.addEventListener('click', () => { ui.reportingFilter = btn.dataset.repFilter; render(); }));
-      document.querySelectorAll('[data-copy-nudge]').forEach(btn => btn.addEventListener('click', () => { const p = state.projects.find(x => x.id === btn.dataset.copyNudge); if (p) copyText(`Hi ${p.chairperson || 'there'}! Quick reminder for *${p.title}* — please share the missing items (${getMissingFields(p).join(', ')}) before the ${state.settings.deadlineDay || 5}th for MyLEO reporting.`, 'Reminder copied!'); }));
-      document.querySelectorAll('[data-mark-reported]').forEach(btn => btn.addEventListener('click', () => { const p = state.projects.find(x => x.id === btn.dataset.markReported); if (!p) return; p.status = 'Reported on MyLEO'; saveState(); if (isLiveMode) apiPost('save_project', { project: p }).catch(() => {}); render(); showToast('Marked as reported!', 'green'); }));
-      document.querySelectorAll('[data-delete-meeting]').forEach(btn => btn.addEventListener('click', () => { state.meetings = state.meetings.filter(m => m.id !== btn.dataset.deleteMeeting); saveState(); if (isLiveMode) apiPost('delete_meeting', { meetingId: btn.dataset.deleteMeeting }).catch(() => {}); render(); showToast('Meeting removed', 'amber'); }));
+      document.querySelectorAll('[data-copy-nudge]').forEach(btn => btn.addEventListener('click', () => {
+        const p = state.projects.find(x => x.id === btn.dataset.copyNudge);
+        if (p) copyText(`Hi ${p.chairperson || 'there'}! Quick reminder for *${p.title}* — please share the missing items (${getMissingFields(p).join(', ')}) before the ${state.settings.deadlineDay || 5}th for MyLEO reporting. Thanks!`, 'Reminder copied!');
+      }));
+      document.querySelectorAll('[data-mark-reported]').forEach(btn => btn.addEventListener('click', () => {
+        const p = state.projects.find(x => x.id === btn.dataset.markReported);
+        if (!p) return;
+        p.status = 'Reported on MyLEO'; saveState();
+        if (isLiveMode) apiPost('save_project', { project: p }).catch(() => {});
+        render(); showToast('Marked as reported!', 'green');
+      }));
+      document.querySelectorAll('[data-delete-meeting]').forEach(btn => btn.addEventListener('click', () => {
+        state.meetings = state.meetings.filter(m => m.id !== btn.dataset.deleteMeeting);
+        saveState();
+        if (isLiveMode) apiPost('delete_meeting', { meetingId: btn.dataset.deleteMeeting }).catch(() => {});
+        render(); showToast('Meeting removed', 'amber');
+      }));
 
-      document.getElementById('cal-prev-month')?.addEventListener('click', () => { ui.calMonth--; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear--; } ui.calSelectedDay = null; render(); });
-      document.getElementById('cal-next-month')?.addEventListener('click', () => { ui.calMonth++; if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear++; } ui.calSelectedDay = null; render(); });
-      document.getElementById('cal-clear-day')?.addEventListener('click', () => { ui.calSelectedDay = null; render(); });
-      document.querySelectorAll('[data-club-cal-day]').forEach(btn => btn.addEventListener('click', () => { const d = Number(btn.dataset.clubCalDay); ui.calSelectedDay = ui.calSelectedDay === d ? null : d; render(); }));
+      // Club Calendar
+      document.getElementById('cal-prev-month')?.addEventListener('click', () => {
+        ui.calMonth--; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear--; }
+        ui.calSelectedDay = null; render();
+      });
+      document.getElementById('cal-next-month')?.addEventListener('click', () => {
+        ui.calMonth++; if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear++; }
+        ui.calSelectedDay = null; render();
+      });
+      document.getElementById('cal-clear-day')?.addEventListener('click', () => {
+        ui.calSelectedDay = null; render();
+      });
+      document.querySelectorAll('[data-club-cal-day]').forEach(btn => btn.addEventListener('click', () => {
+        const d = Number(btn.dataset.clubCalDay);
+        ui.calSelectedDay = ui.calSelectedDay === d ? null : d;
+        render();
+      }));
 
+      // Filters
       document.getElementById('project-search-input')?.addEventListener('input', e => { ui.projectSearch = e.target.value; render(); const el = document.getElementById('project-search-input'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
       document.getElementById('project-status-filter')?.addEventListener('change', e => { ui.projectStatusFilter = e.target.value; render(); });
       document.getElementById('project-avenue-filter')?.addEventListener('change', e => { ui.projectAvenueFilter = e.target.value; render(); });
@@ -794,39 +1772,58 @@
       document.getElementById('member-status-filter')?.addEventListener('change', e => { ui.memberStatusFilter = e.target.value; render(); });
       document.getElementById('member-fee-filter')?.addEventListener('change', e => { ui.memberFeeFilter = e.target.value; render(); });
 
+      // Birthdays
       document.querySelectorAll('[data-bday-view]').forEach(btn => btn.addEventListener('click', () => { ui.bdayView = btn.dataset.bdayView; render(); }));
       document.getElementById('bday-prev-month')?.addEventListener('click', () => { ui.bdayCalMonth--; if (ui.bdayCalMonth < 0) { ui.bdayCalMonth = 11; ui.bdayCalYear--; } ui.bdaySelectedDay = null; render(); });
       document.getElementById('bday-next-month')?.addEventListener('click', () => { ui.bdayCalMonth++; if (ui.bdayCalMonth > 11) { ui.bdayCalMonth = 0; ui.bdayCalYear++; } ui.bdaySelectedDay = null; render(); });
       document.querySelectorAll('[data-cal-day]').forEach(btn => btn.addEventListener('click', () => { ui.bdaySelectedDay = Number(btn.dataset.calDay); render(); }));
-      document.querySelectorAll('[data-copy-bday]').forEach(btn => btn.addEventListener('click', () => { const m = members.find(x => x.id === btn.dataset.copyBday); if (m) copyText(`Happy Birthday ${m.fullName}! Wishing you a blessed and joyful year ahead from the Leo Club of St. Joseph's College!`, 'Birthday wish copied!'); }));
+      document.querySelectorAll('[data-copy-bday]').forEach(btn => btn.addEventListener('click', () => {
+        const m = members.find(x => x.id === btn.dataset.copyBday);
+        if (m) copyText(`Happy Birthday ${m.fullName}! Wishing you a blessed and joyful year ahead from the Leo Club of St. Joseph's College!`, 'Birthday wish copied!');
+      }));
 
+      // Create buttons
       document.getElementById('new-meeting-btn')?.addEventListener('click', openNewMeetingModal);
       document.getElementById('add-bday-btn')?.addEventListener('click', () => openMemberModal(null));
       document.getElementById('add-member-btn')?.addEventListener('click', () => openMemberModal(null));
 
+      // Settings
       document.getElementById('copy-viewer-link-btn')?.addEventListener('click', () => copyText(buildLiveShareUrl('viewer'), 'Read-only link copied!'));
       document.getElementById('btn-export-json')?.addEventListener('click', exportJSON);
       document.getElementById('btn-import-json')?.addEventListener('click', () => document.getElementById('import-json-input').click());
       document.getElementById('club-settings-form')?.addEventListener('submit', e => {
-        e.preventDefault(); const f = e.target;
-        Object.assign(state.settings, { clubName: f.clubName.value.trim() || state.settings.clubName, district: f.district.value.trim() || state.settings.district, leoYear: f.leoYear.value.trim() || state.settings.leoYear, deadlineDay: Math.min(28, Math.max(1, num(f.deadlineDay.value) || 5)) });
-        saveState(); if (isLiveMode) apiPost('save_settings', { settings: state.settings }).catch(() => {});
+        e.preventDefault();
+        const f = e.target;
+        state.settings.clubName = f.clubName.value.trim() || state.settings.clubName;
+        state.settings.district = f.district.value.trim() || state.settings.district;
+        state.settings.leoYear = f.leoYear.value.trim() || state.settings.leoYear;
+        state.settings.deadlineDay = Math.min(28, Math.max(1, num(f.deadlineDay.value) || 5));
+        saveState();
+        if (isLiveMode) apiPost('save_settings', { settings: state.settings }).catch(() => {});
         render(); showToast('Settings saved!', 'green');
       });
 
       document.getElementById('unlock-secretary-form')?.addEventListener('submit', async e => {
-        e.preventDefault(); const key = (document.getElementById('unlock-key-input')?.value || '').trim(); if (!key) return;
+        e.preventDefault();
+        const key = (document.getElementById('unlock-key-input')?.value || '').trim();
+        if (!key) return;
         try {
           const check = await apiGet({ role: 'secretary', key, projectId: '' });
-          if (check?.ok && check.role === 'secretary') {
-            liveAuth = { role: 'secretary', key, projectId: '' }; ui.role = 'secretary';
-            state = { settings: check.settings || state.settings, projects: check.projects || [], meetings: check.meetings || [] };
+          if (check && check.ok && check.role === 'secretary') {
+            liveAuth = { role: 'secretary', key, projectId: '' };
+            ui.role = 'secretary';
+            state = { settings: check.settings || state.settings, projects: Array.isArray(check.projects) ? check.projects : [], meetings: Array.isArray(check.meetings) ? check.meetings : [] };
             saveState(); render(); showToast('Secretary Mode unlocked!', 'green');
-          } else { showToast(check?.error || 'Invalid Secretary key', 'rose'); }
-        } catch (err) { showToast('Could not reach Google Sheets', 'amber'); }
+          } else {
+            showToast((check && check.error) ? check.error : 'Invalid Secretary key', 'rose');
+          }
+        } catch (err) {
+          showToast('Could not reach Google Sheets', 'amber');
+        }
       });
     }
 
+    // Global static listeners
     document.getElementById('header-new-project-btn')?.addEventListener('click', openNewProjectModal);
     document.getElementById('drawer-backdrop').addEventListener('click', e => { if (e.target.id === 'drawer-backdrop') closeDrawer(); });
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
@@ -846,23 +1843,43 @@
       r.readAsText(f); e.target.value = '';
     });
 
+    // Live Google Sheets Sync
     function syncLive() {
-      const badge = document.getElementById('mode-badge-title'), dot = document.getElementById('sidebar-status-dot');
+      const badge = document.getElementById('mode-badge-title');
+      const dot = document.getElementById('sidebar-status-dot');
       if (!isLiveMode) { badge.textContent = 'Local Mode'; return; }
       badge.textContent = 'Syncing…';
       apiGet().then(res => {
-        if (res?.ok) {
-          state = { settings: res.settings || state.settings, projects: Array.isArray(res.projects) ? res.projects : [], meetings: Array.isArray(res.meetings) ? res.meetings : [] };
+        if (res && res.ok) {
+          state = {
+            settings: res.settings || state.settings,
+            projects: Array.isArray(res.projects) ? res.projects : [],
+            meetings: Array.isArray(res.meetings) ? res.meetings : [],
+          };
           if (res.role) { ui.role = res.role; liveAuth.role = res.role; }
           if (res.projectId) ui.chairProjectId = res.projectId;
-          saveState(); badge.textContent = 'Live • Synced'; dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0'; render();
+          saveState();
+          badge.textContent = 'Live • Synced';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+          render();
         } else {
-          badge.textContent = 'Read-Only View'; dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-          ui.role = 'viewer'; liveAuth.role = 'viewer'; liveAuth.key = LIVE_CONFIG.viewerKey; render();
-          showToast((res?.error || 'Unauthorized key') + ' — opened Read-Only', 'amber');
-          apiGet({ role: 'viewer', key: LIVE_CONFIG.viewerKey, projectId: '' }).then(vr => { if (vr?.ok) { state = { settings: vr.settings || state.settings, projects: vr.projects || [], meetings: vr.meetings || [] }; saveState(); render(); } }).catch(() => {});
+          const errMsg = (res && res.error) ? String(res.error) : 'Unauthorized key';
+          badge.textContent = 'Read-Only View';
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+          ui.role = 'viewer'; liveAuth.role = 'viewer'; liveAuth.key = LIVE_CONFIG.viewerKey;
+          render();
+          showToast(errMsg + ' — opened Read-Only', 'amber');
+          apiGet({ role: 'viewer', key: LIVE_CONFIG.viewerKey, projectId: '' }).then(vr => {
+            if (vr && vr.ok) {
+              state = { settings: vr.settings || state.settings, projects: vr.projects || [], meetings: vr.meetings || [] };
+              saveState(); render();
+            }
+          }).catch(() => {});
         }
-      }).catch(() => { badge.textContent = 'Offline Copy'; dot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0'; });
+      }).catch(() => {
+        badge.textContent = 'Offline Copy';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+      });
     }
 
     render();
