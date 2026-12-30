@@ -167,8 +167,108 @@
     /* Drawer animations */
     .slide-over { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
+
+  <!-- SJC Leo Hub visual upgrade: layered surfaces, better navigation, responsive polish -->
+  <style id="sjc-hub-upgrade">
+    :root {
+      --bg-page: #f4f7fc;
+      --bg-card: #ffffff;
+      --bg-subtle: #edf2f9;
+      --border-line: #dce5f1;
+      --text-primary: #0b1b34;
+      --text-secondary: #53647e;
+      --shadow-card: 0 8px 28px -14px rgba(11, 27, 52, .18), 0 2px 5px rgba(11, 27, 52, .04);
+      --shadow-hover: 0 20px 44px -18px rgba(30, 83, 190, .28), 0 5px 14px rgba(11, 27, 52, .08);
+    }
+    html.dark {
+      --bg-page: #07111f;
+      --bg-card: #0d1d33;
+      --bg-subtle: #122640;
+      --border-line: rgba(155, 183, 222, .16);
+      --text-primary: #f4f7fc;
+      --text-secondary: #a7bad3;
+      --shadow-card: 0 12px 34px -16px rgba(0, 0, 0, .65);
+      --shadow-hover: 0 20px 46px -18px rgba(31, 91, 213, .34);
+    }
+    body {
+      background-image: radial-gradient(ellipse at 8% 0%, rgba(46,102,245,.055), transparent 36%),
+                        radial-gradient(ellipse at 95% 18%, rgba(197,155,66,.045), transparent 30%);
+      letter-spacing: -.01em;
+    }
+    header {
+      box-shadow: 0 8px 24px -20px rgba(5, 14, 29, .45);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    #page-title { letter-spacing: -.045em; }
+    #page-subtitle { font-size: 11px; letter-spacing: .01em; }
+    #top-tabs-nav {
+      padding-top: 10px;
+      padding-bottom: 10px;
+      scroll-snap-type: x proximity;
+    }
+    #top-tabs-nav button {
+      min-height: 42px;
+      scroll-snap-align: start;
+      border-radius: 13px;
+      transition: background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    #top-tabs-nav button:hover { transform: translateY(-1px); }
+    #top-tabs-nav button:focus-visible,
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #6d9bff !important;
+      outline-offset: 3px;
+    }
+    .lux-card {
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .lux-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .lux-subtle { border-radius: 14px; }
+    .lux-input { border-radius: 13px; min-height: 42px; }
+    button.press { transition: transform .15s ease, filter .18s ease, box-shadow .18s ease; }
+    button.press:hover { filter: brightness(1.035); }
+    button.press:active { transform: scale(.975); }
+    .sapphire-grad {
+      background-image: linear-gradient(135deg, #2e66f5 0%, #1a4ed8 52%, #123baf 100%);
+      box-shadow: 0 7px 18px -9px rgba(26, 78, 216, .65);
+    }
+    .gold-grad { box-shadow: 0 5px 14px -8px rgba(166, 127, 46, .55); }
+    #main-content { animation: hubFadeIn .24s ease both; }
+    @keyframes hubFadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .hub-skip-link {
+      position: fixed; z-index: 100; top: 10px; left: 10px;
+      transform: translateY(-160%); padding: 12px 16px; border-radius: 12px;
+      background: #1a4ed8; color: white; font-weight: 700; box-shadow: 0 8px 24px #0003;
+    }
+    .hub-skip-link:focus { transform: translateY(0); }
+    @media (max-width: 640px) {
+      #page-title { font-size: 18px; }
+      #page-subtitle { max-width: 58vw; }
+      header .max-w-6xl { padding-left: 12px; padding-right: 12px; }
+      #top-tabs-nav { gap: 6px; padding-left: 12px; padding-right: 12px; }
+      #top-tabs-nav button { padding: 10px 12px; font-size: 11px; }
+      #main-content { padding-left: 12px; padding-right: 12px; padding-top: 18px; }
+      #modal-panel { padding: 18px; border-radius: 22px; }
+      #toast-host { left: 12px; right: 12px; bottom: 12px; }
+      #toast-host > * { max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen antialiased">
+  <a class="hub-skip-link" href="#main-content">Skip to main content</a>
 
   <div class="min-h-screen flex flex-col">
     <!-- Top Header + Spacious Horizontal Tabs Bar -->
