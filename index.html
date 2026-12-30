@@ -265,6 +265,7 @@
     const STORAGE_KEY = 'sjc_leo_hub_v4';
     const THEME_KEY = 'sjc_leo_theme_v4';
     const MEMBERS_KEY = 'sjc_leo_members_v4';
+    const CHAIR_SESSION_KEY = 'sjc_leo_auto_chair_v1';
 
     function applyTheme(mode) {
       const m = mode === 'dark' ? 'dark' : 'light';
@@ -430,10 +431,13 @@
     let members = loadMembers();
     const nowInit = new Date();
 
+    let savedAutoChair = null;
+    try { savedAutoChair = JSON.parse(localStorage.getItem(CHAIR_SESSION_KEY) || 'null'); } catch (e) {}
+
     let ui = {
       activeTab: 'overview',
-      role: isLiveMode ? liveAuth.role : 'secretary',
-      chairProjectId: '',
+      role: isLiveMode ? (liveAuth.role !== 'viewer' ? liveAuth.role : (savedAutoChair?.role || 'viewer')) : 'secretary',
+      chairProjectId: savedAutoChair?.projectId || '',
       projectSearch: '',
       projectStatusFilter: 'All',
       projectAvenueFilter: 'All',
@@ -466,7 +470,7 @@
     function getEffectivePeople(p) { return p.isJoint && num(p.clubShareBeneficiaries) > 0 ? num(p.clubShareBeneficiaries) : num(p.peopleServed); }
     function getEffectiveSpent(p) { return p.isJoint && num(p.clubShareFunds) > 0 ? num(p.clubShareFunds) : num(p.fundsSpent); }
     function isAdmin() { return ui.role === 'secretary'; }
-    function canCreateProject() { return ui.role === 'secretary' || ui.role === 'chair'; }
+    function canCreateProject() { return true; }
     function canEditProject(p) { return Boolean(p && !p.locked && (ui.role === 'secretary' || ui.role === 'chair')); }
     function todayISO() { return new Date().toISOString().slice(0, 10); }
 
@@ -687,14 +691,18 @@
 
       const banner = document.getElementById('role-banner');
       const bText = document.getElementById('role-banner-text');
+      const backBtn = document.getElementById('role-banner-back');
       if (ui.role === 'chair') {
         bText.textContent = 'Chairperson Mode — Full access to create, edit & manage projects.';
         banner.classList.remove('hidden');
+        if (backBtn) { backBtn.textContent = 'Exit Chair Mode'; backBtn.classList.remove('hidden'); }
       } else if (ui.role === 'viewer') {
-        bText.textContent = 'Member View (Read-Only) — No account needed to browse. Unlock in Settings for Admin/Chair.';
+        bText.textContent = 'Member View — Click "+ New Project" anytime to start a project and get Chairperson access.';
         banner.classList.remove('hidden');
+        if (backBtn) backBtn.classList.add('hidden');
       } else {
         banner.classList.add('hidden');
+        if (backBtn) backBtn.classList.add('hidden');
       }
 
       const main = document.getElementById('main-content');
@@ -1617,9 +1625,17 @@
         };
         state.projects.unshift(np);
         saveState();
+        // Automatically grant Chairperson role for the Projects tab!
+        if (ui.role === 'viewer') {
+          ui.role = 'chair';
+          ui.chairProjectId = np.id;
+          liveAuth.role = 'chair';
+          liveAuth.projectId = np.id;
+          try { localStorage.setItem(CHAIR_SESSION_KEY, JSON.stringify({ role: 'chair', projectId: np.id, chairName: np.chairperson })); } catch (e) {}
+        }
         if (isLiveMode) apiPost('save_project', { project: np }).then(r => { if (r && r.ok && r.project) { Object.assign(np, r.project); saveState(); } }).catch(() => {});
         closeModal(); ui.openProjectId = np.id; ui.drawerType = 'project'; ui.drawerTab = 'details';
-        render(); openDrawerShell(); renderDrawer(); showToast('Project created!', 'green');
+        render(); openDrawerShell(); renderDrawer(); showToast('Project created — Chairperson access granted!', 'green');
       });
     }
 
@@ -1825,6 +1841,14 @@
 
     // Global static listeners
     document.getElementById('header-new-project-btn')?.addEventListener('click', openNewProjectModal);
+    document.getElementById('role-banner-back')?.addEventListener('click', () => {
+      try { localStorage.removeItem(CHAIR_SESSION_KEY); } catch (e) {}
+      ui.role = 'viewer';
+      ui.chairProjectId = '';
+      liveAuth.role = 'viewer';
+      render();
+      showToast('Returned to Member View', 'navy');
+    });
     document.getElementById('drawer-backdrop').addEventListener('click', e => { if (e.target.id === 'drawer-backdrop') closeDrawer(); });
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
